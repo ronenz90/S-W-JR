@@ -38,7 +38,8 @@ def score_member(times, data, now_local: str, offset_m: int = 0):
         p_pr = precip_probability(pr)
         hours_by_day.setdefault(ts[:10], []).append({
             "score": p_type * p_pr, "p_type": p_type, "t2": t2_adj, "tw": tw,
-            "t850": t850, "pr": pr,
+            "t850": t850, "pr": pr, "hour": int(ts[11:13]),
+            "cloud": _v(data.get("cloud_cover"), i),
         })
 
     out = {}
@@ -50,6 +51,9 @@ def score_member(times, data, now_local: str, offset_m: int = 0):
         out[day] = {
             "score": max(roll),
             "min_t2": min(h["t2"] for h in hrs),
+            "max_t2": max(h["t2"] for h in hrs),
+            "cloud": _avg([h["cloud"] for h in hrs if h["cloud"] is not None and 7 <= h["hour"] <= 17]
+                          or [h["cloud"] for h in hrs if h["cloud"] is not None]),
             "min_tw": min(tws) if tws else None,
             "min_t850": min(t850s) if t850s else None,
             "precip": sum(h["pr"] for h in hrs),
@@ -155,6 +159,9 @@ def combine(det_raw, ens_raw, now_local: str, offset_m: int = 0):
             "agreement": agreement,
             "models_supporting": f"{n_yes}/{len(det_vals)}",
             "min_t2": _r(min((s["min_t2"] for s in stats_src), default=None)),
+            "median_min_t2": _r(_median([s["min_t2"] for s in stats_src])),
+            "median_max_t2": _r(_median([s["max_t2"] for s in stats_src])),
+            "cloud_cover": _r(_median([s["cloud"] for s in stats_src if s.get("cloud") is not None]), 0),
             "median_min_t850": _r(_median([s["min_t850"] for s in stats_src if s["min_t850"] is not None])),
             "median_precip_mm": _r(_median([s["precip"] for s in stats_src])),
             "snow_cm_estimate": _r(_median([s["snow_cm"] for s in stats_src])),
@@ -162,6 +169,10 @@ def combine(det_raw, ens_raw, now_local: str, offset_m: int = 0):
             "ensembles": ens_detail,
         })
     return result
+
+
+def _avg(xs):
+    return sum(xs) / len(xs) if xs else None
 
 
 def _median(xs):

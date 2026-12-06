@@ -16,17 +16,31 @@
   h1{margin:0;font-weight:800;font-size:clamp(26px,5vw,40px)} h1 span{color:var(--acc)}
   .sub{color:var(--mut);font-size:14px;margin-top:4px}
   .hero{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 26px;text-align:center;min-width:220px}
-  .hero .big{font-size:56px;font-weight:800;line-height:1}
+  .hero .big{font-size:clamp(40px,11vw,56px);font-weight:800;line-height:1}
   .hero .lbl{color:var(--mut);font-size:13px}
-  .days{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:26px 0}
-  .day{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;cursor:pointer;transition:.15s;position:relative;overflow:hidden}
-  .day:hover,.day.sel{border-color:var(--acc);transform:translateY(-2px)}
-  .day .name{font-weight:600}
-  .day .date{color:var(--mut);font-size:12px}
-  .day .pct{font-size:42px;font-weight:800;margin:6px 0 2px}
-  .day .lvl{display:inline-block;font-size:12px;padding:2px 10px;border-radius:99px;color:#fff}
-  .day .meta{font-size:12px;color:var(--mut);margin-top:10px;line-height:1.7}
-  .bar{position:absolute;bottom:0;right:0;height:4px}
+  .week{background:var(--card);border:1px solid var(--line);border-radius:18px;margin:22px 0;overflow:hidden}
+  .week h2{padding:14px 16px 4px;margin:0;font-size:15px;color:var(--mut);font-weight:400}
+  .strip{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--line)}
+  .col{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 2px 14px;cursor:pointer;border-left:1px solid var(--line);text-align:center}
+  .col:last-child{border-left:none}
+  .col.sel{background:#1d3a58;box-shadow:inset 0 -3px 0 var(--acc)}
+  .col .dn{font-weight:600;font-size:14px}.col .dt{font-size:11px;color:var(--mut);margin-top:-4px}
+  .col .ic{font-size:28px;line-height:1.1}
+  .col .hi{font-weight:600;font-size:15px}.col .lo{font-size:13px;color:var(--mut);margin-top:-4px}
+  .col .vt{width:12px;height:64px;background:#0c1a29;border-radius:6px;display:flex;align-items:flex-end;overflow:hidden;margin-top:2px}
+  .col .vt i{display:block;width:100%;border-radius:6px}
+  .col .pc{font-weight:800;font-size:15px}
+  .col .pr{font-size:10.5px;color:var(--mut);min-height:14px}
+  .col .lb{font-size:10.5px;color:var(--mut);line-height:1.2;min-height:26px}
+  #detail{padding:14px 16px 16px;border-top:1px solid var(--line)}
+  #detail h3{margin:0 0 4px;font-size:16px}
+  @media(max-width:420px){.col .ic{font-size:23px}.col .dn{font-size:12.5px}.col .lb{display:none}}
+  .exp{display:none;padding:4px 16px 16px;background:#18304a;border-top:1px dashed var(--line)}
+  .exp.show{display:block}
+  .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:8px 0 14px}
+  .kv div{background:#0f2236;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12px;color:var(--mut)}
+  .kv b{display:block;color:var(--txt);font-size:16px}
+  @media(max-width:420px){.row{grid-template-columns:54px 34px 1fr 112px;gap:8px;padding:11px 12px}.ic{font-size:24px}}
   section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:16px}
   h2{margin:0 0 12px;font-size:18px}
   table{width:100%;border-collapse:collapse;font-size:13px}
@@ -34,6 +48,7 @@
   th{color:var(--mut);font-weight:400}
   .mbar{height:8px;border-radius:4px;background:var(--acc);min-width:2px}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px} @media(max-width:760px){.grid2{grid-template-columns:1fr}}
+  .sm{font-size:11px;color:var(--mut);margin-top:2px}
   .note{color:var(--mut);font-size:13px;line-height:1.7}
   .pill{display:inline-block;background:#0f2236;border:1px solid var(--line);border-radius:99px;padding:2px 10px;margin:2px;font-size:12px}
   .bad{color:#ff8a80}
@@ -54,9 +69,7 @@
     </div>
   </header>
 
-  <div class="days" id="days"></div>
-
-  <section id="detail"></section>
+  <div class="week"><h2>תחזית ל-6 ימים · לחצו על יום לפירוט</h2><div class="strip" id="days"></div><div id="detail"></div></div>
 
   <div class="grid2">
     <section>
@@ -90,6 +103,7 @@
 <script>
 const HEB_DAYS=["ראשון","שני","שלישי","רביעי","חמישי","שישי","שבת"];
 const dayName=(d,lead)=> lead===0?"היום":lead===1?"מחר":"יום "+HEB_DAYS[new Date(d+"T12:00").getDay()];
+const shortName=(d,lead)=> lead===0?"היום":lead===1?"מחר":HEB_DAYS[new Date(d+"T12:00").getDay()];
 const fmtDate=d=>{const x=new Date(d+"T12:00");return x.getDate()+"/"+(x.getMonth()+1)};
 let LATEST=null, charts={}, hist=[];
 const hasChart=()=>typeof Chart!=="undefined";
@@ -119,41 +133,61 @@ function render(L,H){
   document.getElementById("maxd").textContent=dayName(mx.date,mx.lead_days)+" "+fmtDate(mx.date)+" · "+mx.label;
 
   const box=document.getElementById("days"); box.innerHTML="";
+  const det=document.getElementById("detail");
+  const cols=[];
+  const select=(i)=>{cols.forEach((c,j)=>c.classList.toggle("sel",i===j)); const d=L.days[i];
+    det.innerHTML=`<h3>${dayName(d.date,d.lead_days)} ${fmtDate(d.date)} · <span style="color:${d.color}">${Math.round(d.probability)}% ${d.label}</span>`+
+      `${d.snow_cm_estimate>0?` · ~${d.snow_cm_estimate} ס"מ`:""}</h3>`+detail(d);};
   L.days.forEach((d,i)=>{
-    const el=document.createElement("div"); el.className="day";
-    el.innerHTML=`
-      <div class="name">${dayName(d.date,d.lead_days)}</div><div class="date">${fmtDate(d.date)}</div>
-      <div class="pct" style="color:${d.color}">${Math.round(d.probability)}%</div>
-      <span class="lvl" style="background:${d.color}">${d.label}</span>
-      <div class="meta">
-        שכונות גבוהות: <b>${Math.round(d.probability_high_neighborhoods??0)}%</b><br>
-        אוויר קר עילי: ${d.cold_air_850_probability??"–"}%<br>
-        T850 מינ': <span dir="ltr">${d.median_min_t850??"–"}°</span> · משקעים: <span dir="ltr">${d.median_precip_mm??0}mm</span><br>
-        ${d.snow_cm_estimate>0?`שלג משוער: ~${d.snow_cm_estimate} ס"מ<br>`:""}
-        ${d.agreement} · ${d.models_supporting}
-      </div>
-      <div class="bar" style="width:${d.probability}%;background:${d.color}"></div>`;
-    el.onclick=()=>{document.querySelectorAll(".day").forEach(x=>x.classList.remove("sel"));el.classList.add("sel");detail(d)};
-    box.appendChild(el);
+    const lo=d.median_min_t2??d.min_t2, hi=d.median_max_t2??d.min_t2, pr=d.median_precip_mm??0;
+    const c=document.createElement("div"); c.className="col";
+    c.innerHTML=`
+      <div class="dn">${shortName(d.date,d.lead_days)}</div><div class="dt">${fmtDate(d.date)}</div>
+      <div class="ic">${icon(d)}</div>
+      <div class="hi">${Math.round(hi)}°</div><div class="lo">${Math.round(lo)}°</div>
+      <div class="vt"><i style="height:${Math.max(d.probability,3)}%;background:${d.color}"></i></div>
+      <div class="pc" style="color:${d.color}">${Math.round(d.probability)}%</div>
+      <div class="pr">${pr>=0.1?`💧<span dir="ltr">${pr<10?pr:Math.round(pr)}</span>`:""}</div>
+      <div class="lb">${d.label}</div>`;
+    c.onclick=()=>select(i);
+    cols.push(c); box.appendChild(c);
   });
-  const first=[...L.days].sort((a,b)=>b.probability-a.probability)[0];
-  box.children[L.days.indexOf(first)].classList.add("sel"); detail(first);
-
+  const best=L.days.reduce((bi,d,i)=>d.probability>L.days[bi].probability?i:bi,0);
+  select(best);
   sources(L);
   if(hasChart()){trend(H,L); phys(L);}
+}
+
+function icon(d){
+  const p=d.probability, pr=d.median_precip_mm??0, c=d.cloud_cover;
+  if(p>=30) return "❄️";
+  if(p>=8) return "🌨️";
+  if(pr>=1) return "🌧️";
+  if(pr>=0.2) return "🌦️";
+  if(c==null) return "🌤️";
+  return c>=70?"☁️":c>=30?"⛅":"☀️";
 }
 
 function detail(d){
   const rows=(obj,key,scale)=>Object.entries(obj).sort((a,b)=>b[1][key]-a[1][key]).map(([n,v])=>{
     const p=Math.round(v[key]*100);
-    return `<tr><td><bdi>${n}</bdi></td><td style="width:40%"><div class="mbar" style="width:${p}%"></div></td><td>${p}%</td>
-      <td>${scale==="det"?`<span dir="ltr">${v.min_t850??"–"}° / ${v.min_tw??"–"}° / ${v.precip}mm</span>`:`${v.members} ריצות · קר עילי ${Math.round(v.cold850_frac*100)}%`}</td></tr>`}).join("");
-  document.getElementById("detail").innerHTML=`
-    <h2>🔍 פירוט – ${dayName(d.date,d.lead_days)} ${fmtDate(d.date)}: ${Math.round(d.probability)}%
-      <span class="note">(דטרמיניסטי ${d.p_deterministic??"–"}% · אנסמבלים ${d.p_ensemble??"–"}%)</span></h2>
+    const extra=scale==="det"
+      ?`<span dir="ltr">T850 ${v.min_t850??"–"}° · Tw ${v.min_tw??"–"}° · ${v.precip}mm</span>`
+      :`${v.members} ריצות · קר עילי ${Math.round(v.cold850_frac*100)}%`;
+    return `<tr><td><bdi>${n}</bdi><div class="sm">${extra}</div></td>
+      <td style="width:35%"><div class="mbar" style="width:${p}%"></div></td><td><b>${p}%</b></td></tr>`}).join("");
+  return `
+    <div class="kv">
+      <div>שכונות גבוהות<b>${Math.round(d.probability_high_neighborhoods??0)}%</b></div>
+      <div>אוויר קר עילי<b>${d.cold_air_850_probability??"–"}%</b></div>
+      <div>T850 מינימלי<b dir="ltr">${d.median_min_t850??"–"}°</b></div>
+      <div>הסכמה בין מודלים<b>${d.models_supporting}</b>${d.agreement}</div>
+      <div>מודלים רגילים<b>${d.p_deterministic??"–"}%</b></div>
+      <div>אנסמבלים<b>${d.p_ensemble??"–"}%</b></div>
+    </div>
     <div class="grid2">
-      <div><h2 class="note">מודלים דטרמיניסטיים</h2><table><tr><th>מודל</th><th></th><th>מדד</th><th>T850 / Tw / משקעים</th></tr>${rows(d.deterministic,"score","det")}</table></div>
-      <div><h2 class="note">אנסמבלים</h2><table><tr><th>אנסמבל</th><th></th><th>סיכוי</th><th>פרטים</th></tr>${rows(d.ensembles,"prob","ens")}</table></div>
+      <div><h2 class="note">מודלים דטרמיניסטיים</h2><table><tr><th>מודל</th><th></th><th>מדד</th></tr>${rows(d.deterministic,"score","det")}</table></div>
+      <div><h2 class="note">אנסמבלים</h2><table><tr><th>אנסמבל</th><th></th><th>סיכוי</th></tr>${rows(d.ensembles,"prob","ens")}</table></div>
     </div>`;
 }
 

@@ -24,6 +24,7 @@ HOURLY_VARS = [
     "temperature_500hPa",
     "wind_speed_10m",
     "wind_direction_10m",
+    "cloud_cover",
 ]
 
 ENSEMBLE_VARS = [
