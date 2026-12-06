@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שלג בירושלים – מדד סיכוי</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;600;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  :root{--bg:#0d1b2a;--card:#14263b;--line:#22405f;--txt:#e6eef7;--mut:#8fa6bd;--acc:#7cc6fe}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Heebo,system-ui,sans-serif;background:radial-gradient(ellipse at top,#1b3556,var(--bg) 60%);color:var(--txt);min-height:100vh}
+  .wrap{max-width:1100px;margin:0 auto;padding:24px 16px 60px}
+  header{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+  h1{margin:0;font-weight:800;font-size:clamp(26px,5vw,40px)} h1 span{color:var(--acc)}
+  .sub{color:var(--mut);font-size:14px;margin-top:4px}
+  .hero{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 26px;text-align:center;min-width:220px}
+  .hero .big{font-size:56px;font-weight:800;line-height:1}
+  .hero .lbl{color:var(--mut);font-size:13px}
+  .days{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:26px 0}
+  .day{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;cursor:pointer;transition:.15s;position:relative;overflow:hidden}
+  .day:hover,.day.sel{border-color:var(--acc);transform:translateY(-2px)}
+  .day .name{font-weight:600}
+  .day .date{color:var(--mut);font-size:12px}
+  .day .pct{font-size:42px;font-weight:800;margin:6px 0 2px}
+  .day .lvl{display:inline-block;font-size:12px;padding:2px 10px;border-radius:99px;color:#fff}
+  .day .meta{font-size:12px;color:var(--mut);margin-top:10px;line-height:1.7}
+  .bar{position:absolute;bottom:0;right:0;height:4px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:16px}
+  h2{margin:0 0 12px;font-size:18px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right}
+  th{color:var(--mut);font-weight:400}
+  .mbar{height:8px;border-radius:4px;background:var(--acc);min-width:2px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px} @media(max-width:760px){.grid2{grid-template-columns:1fr}}
+  .note{color:var(--mut);font-size:13px;line-height:1.7}
+  .pill{display:inline-block;background:#0f2236;border:1px solid var(--line);border-radius:99px;padding:2px 10px;margin:2px;font-size:12px}
+  .bad{color:#ff8a80}
+  .empty{text-align:center;padding:60px;color:var(--mut)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>❄️ שלג ב<span>ירושלים</span></h1>
+      <div class="sub" id="updated">טוען…</div>
+    </div>
+    <div class="hero">
+      <div class="lbl">הסיכוי הגבוה ב-5 הימים הקרובים</div>
+      <div class="big" id="maxp">–</div>
+      <div class="lbl" id="maxd"></div>
+    </div>
+  </header>
+
+  <div class="days" id="days"></div>
+
+  <section id="detail"></section>
+
+  <div class="grid2">
+    <section>
+      <h2>📈 איך התחזית השתנתה (לכל תאריך יעד)</h2>
+      <canvas id="trend" height="220"></canvas>
+    </section>
+    <section>
+      <h2>🌡️ אינדיקטורים פיזיקליים</h2>
+      <canvas id="phys" height="220"></canvas>
+    </section>
+  </div>
+
+  <section>
+    <h2>🛰️ מקורות</h2>
+    <div id="sources" class="note"></div>
+  </section>
+
+  <section class="note">
+    <h2>איך מחושב האחוז?</h2>
+    לכל שעה ולכל מודל מחושבת <b>הסתברות לסוג משקע שלג</b> מתוך הטמפרטורה הרטובה (wet-bulb) בגובה העיר,
+    הטמפרטורה במפלס 850 hPa (~1500 מ') וגובה האפס – ומוכפלת ב<b>עוצמת המשקעים</b> של אותה שעה.
+    לכל יום נלקח החלון התלת-שעתי החזק ביותר. התוצאות של המודלים הדטרמיניסטיים (ECMWF, UKMO, ICON, GFS, ARPEGE, GEM, JMA ועוד)
+    משוקללות לפי איכות היסטורית, וכך גם האנסמבלים (מאות ריצות מקבילות). ככל שהטווח רחוק יותר – משקל האנסמבלים עולה.
+    <br><b>שכונות גבוהות</b> = תרחיש של +100 מ' (גילה, רמות, הר חומה, ארמון הנציב).
+    <br><b>אוויר קר עילי</b> = אחוז ריצות האנסמבל שבהן T850 ≤ ‎-4°C – סימן מוקדם, גם לפני שהמשקעים ברורים.
+    <br><br>⚠️ זהו כלי עזר בלבד ואינו מחליף את תחזית <a href="https://ims.gov.il" style="color:var(--acc)">השירות המטאורולוגי</a>.
+    נתונים: <a href="https://open-meteo.com" style="color:var(--acc)">Open-Meteo</a> (CC BY 4.0).
+  </section>
+</div>
+
+<script>
+const HEB_DAYS=["ראשון","שני","שלישי","רביעי","חמישי","שישי","שבת"];
+const dayName=(d,lead)=> lead===0?"היום":lead===1?"מחר":"יום "+HEB_DAYS[new Date(d+"T12:00").getDay()];
+const fmtDate=d=>{const x=new Date(d+"T12:00");return x.getDate()+"/"+(x.getMonth()+1)};
+let LATEST=null, charts={}, hist=[];
+const hasChart=()=>typeof Chart!=="undefined";
+
+async function load(){
+  try{
+    const bust="?t="+Date.now();
+    let latest; [latest,hist]=await Promise.all([
+      fetch("data/latest.json"+bust).then(r=>r.json()),
+      fetch("data/history.json"+bust).then(r=>r.json()).catch(()=>[])
+    ]);
+    LATEST=latest;
+  }catch(e){
+    document.getElementById("days").innerHTML='<div class="empty" style="grid-column:1/-1">עדיין אין נתונים – הפעילו את ה-Workflow ב-Actions (Run workflow).</div>';
+    document.getElementById("updated").textContent="";
+    return;
+  }
+  render(LATEST,hist||[]);
+}
+
+function render(L,H){
+  document.getElementById("updated").textContent=
+    `עודכן: ${L.generated_at_local.replace("T"," ")} (שעון ישראל) · גובה ${L.location.elevation} מ'`;
+  const mx=L.days.reduce((a,b)=>b.probability>a.probability?b:a,L.days[0]);
+  document.getElementById("maxp").textContent=Math.round(mx.probability)+"%";
+  document.getElementById("maxp").style.color=mx.color;
+  document.getElementById("maxd").textContent=dayName(mx.date,mx.lead_days)+" "+fmtDate(mx.date)+" · "+mx.label;
+
+  const box=document.getElementById("days"); box.innerHTML="";
+  L.days.forEach((d,i)=>{
+    const el=document.createElement("div"); el.className="day";
+    el.innerHTML=`
+      <div class="name">${dayName(d.date,d.lead_days)}</div><div class="date">${fmtDate(d.date)}</div>
+      <div class="pct" style="color:${d.color}">${Math.round(d.probability)}%</div>
+      <span class="lvl" style="background:${d.color}">${d.label}</span>
+      <div class="meta">
+        שכונות גבוהות: <b>${Math.round(d.probability_high_neighborhoods??0)}%</b><br>
+        אוויר קר עילי: ${d.cold_air_850_probability??"–"}%<br>
+        T850 מינ': <span dir="ltr">${d.median_min_t850??"–"}°</span> · משקעים: <span dir="ltr">${d.median_precip_mm??0}mm</span><br>
+        ${d.snow_cm_estimate>0?`שלג משוער: ~${d.snow_cm_estimate} ס"מ<br>`:""}
+        ${d.agreement} · ${d.models_supporting}
+      </div>
+      <div class="bar" style="width:${d.probability}%;background:${d.color}"></div>`;
+    el.onclick=()=>{document.querySelectorAll(".day").forEach(x=>x.classList.remove("sel"));el.classList.add("sel");detail(d)};
+    box.appendChild(el);
+  });
+  const first=[...L.days].sort((a,b)=>b.probability-a.probability)[0];
+  box.children[L.days.indexOf(first)].classList.add("sel"); detail(first);
+
+  sources(L);
+  if(hasChart()){trend(H,L); phys(L);}
+}
+
+function detail(d){
+  const rows=(obj,key,scale)=>Object.entries(obj).sort((a,b)=>b[1][key]-a[1][key]).map(([n,v])=>{
+    const p=Math.round(v[key]*100);
+    return `<tr><td><bdi>${n}</bdi></td><td style="width:40%"><div class="mbar" style="width:${p}%"></div></td><td>${p}%</td>
+      <td>${scale==="det"?`<span dir="ltr">${v.min_t850??"–"}° / ${v.min_tw??"–"}° / ${v.precip}mm</span>`:`${v.members} ריצות · קר עילי ${Math.round(v.cold850_frac*100)}%`}</td></tr>`}).join("");
+  document.getElementById("detail").innerHTML=`
+    <h2>🔍 פירוט – ${dayName(d.date,d.lead_days)} ${fmtDate(d.date)}: ${Math.round(d.probability)}%
+      <span class="note">(דטרמיניסטי ${d.p_deterministic??"–"}% · אנסמבלים ${d.p_ensemble??"–"}%)</span></h2>
+    <div class="grid2">
+      <div><h2 class="note">מודלים דטרמיניסטיים</h2><table><tr><th>מודל</th><th></th><th>מדד</th><th>T850 / Tw / משקעים</th></tr>${rows(d.deterministic,"score","det")}</table></div>
+      <div><h2 class="note">אנסמבלים</h2><table><tr><th>אנסמבל</th><th></th><th>סיכוי</th><th>פרטים</th></tr>${rows(d.ensembles,"prob","ens")}</table></div>
+    </div>`;
+}
+
+function trend(H,L){
+  const targets=L.days.map(d=>d.date);
+  const pal=["#7cc6fe","#f4a261","#e76f51","#90be6d","#c77dff","#ffd166"];
+  const recent=H.slice(-56);
+  const ds=targets.map((t,i)=>({label:dayName(t,L.days[i].lead_days)+" "+fmtDate(t),
+    data:recent.map(r=>r.p[t]??null),borderColor:pal[i%6],backgroundColor:pal[i%6],tension:.3,spanGaps:true,pointRadius:2}));
+  charts.t?.destroy();
+  charts.t=new Chart(document.getElementById("trend"),{type:"line",
+    data:{labels:recent.map(r=>r.t.slice(5,13).replace("T"," ")),datasets:ds},
+    options:{scales:{y:{min:0,max:100,ticks:{color:"#8fa6bd",callback:v=>v+"%"},grid:{color:"#22405f"}},x:{ticks:{color:"#8fa6bd",maxTicksLimit:8},grid:{display:false}}},
+      plugins:{legend:{labels:{color:"#e6eef7",boxWidth:10}}}}});
+}
+
+function phys(L){
+  const labels=L.days.map(d=>dayName(d.date,d.lead_days));
+  charts.p?.destroy();
+  charts.p=new Chart(document.getElementById("phys"),{data:{labels,datasets:[
+    {type:"bar",label:"משקעים (מ\"מ)",data:L.days.map(d=>d.median_precip_mm),backgroundColor:"#3a86ff55",yAxisID:"y2",order:10},
+    {type:"line",label:"T850 מינ' (°C)",data:L.days.map(d=>d.median_min_t850),borderColor:"#7cc6fe",tension:.3},
+    {type:"line",label:"T2m מינ' (°C)",data:L.days.map(d=>d.min_t2),borderColor:"#f4a261",tension:.3},
+    {type:"line",label:"סף שלג ב-850",data:L.days.map(()=>-4),borderColor:"#ff8a80",borderDash:[6,4],pointRadius:0}]},
+    options:{scales:{y:{ticks:{color:"#8fa6bd"},grid:{color:"#22405f"}},y2:{position:"left",grid:{display:false},ticks:{color:"#8fa6bd"}},x:{ticks:{color:"#8fa6bd"}}},
+      plugins:{legend:{labels:{color:"#e6eef7",boxWidth:10}}}}});
+}
+
+function sources(L){
+  const ok=[...L.models_ok.deterministic,...L.models_ok.ensembles].map(m=>`<span class="pill">✓ <bdi>${m}</bdi></span>`).join("");
+  const bad=Object.keys(L.models_failed||{}).map(m=>`<span class="pill bad">✗ ${m}</span>`).join("");
+  document.getElementById("sources").innerHTML=
+    `${ok}${bad}<br>סה"כ ${L.models_ok.ensemble_members_total} ריצות אנסמבל בשקלול.`;
+}
+
+load(); setInterval(load,10*60*1000);
+</script>
+</body>
+</html>

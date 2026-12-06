@@ -1,0 +1,81 @@
+"""הגדרות המערכת – מיקום, מודלים, משקלות וספי התרעה."""
+
+LOCATION = {
+    "name": "ירושלים",
+    "latitude": 31.7780,
+    "longitude": 35.2170,
+    "elevation": 800,          # מטר – מרכז העיר / גבעת רם
+    "timezone": "Asia/Jerusalem",
+}
+
+# תרחיש "שכונות גבוהות" (גילה, רמות, הר חומה, ארמון הנציב ~850-900 מ')
+HIGH_ELEVATION_OFFSET_M = 100
+
+FORECAST_DAYS = 6               # היום + 5 ימים קדימה
+
+HOURLY_VARS = [
+    "temperature_2m",
+    "relative_humidity_2m",
+    "dew_point_2m",
+    "precipitation",
+    "snowfall",
+    "freezing_level_height",
+    "temperature_850hPa",
+    "temperature_500hPa",
+    "wind_speed_10m",
+    "wind_direction_10m",
+]
+
+ENSEMBLE_VARS = [
+    "temperature_2m",
+    "relative_humidity_2m",
+    "dew_point_2m",
+    "precipitation",
+    "snowfall",
+    "freezing_level_height",
+    "temperature_850hPa",
+]
+
+# מודלים דטרמיניסטיים (api.open-meteo.com).  id -> (שם תצוגה, משקל, חלופות id)
+DETERMINISTIC_MODELS = {
+    "ecmwf_ifs":            ("ECMWF IFS HRES (אירופי)", 1.6, ["ecmwf_ifs025"]),
+    "ecmwf_aifs025_single": ("ECMWF AIFS (AI)",         1.1, ["ecmwf_aifs025"]),
+    "ukmo_seamless":        ("UKMO (בריטי)",            1.3, ["ukmo_global_deterministic_10km"]),
+    "icon_seamless":        ("DWD ICON (גרמני)",        1.1, ["icon_global"]),
+    "gfs_seamless":         ("NOAA GFS (אמריקאי)",      1.0, ["gfs_global"]),
+    "meteofrance_seamless": ("Météo-France ARPEGE",     1.0, ["meteofrance_arpege_world"]),
+    "gem_seamless":         ("ECCC GEM (קנדי)",         0.8, ["gem_global"]),
+    "jma_seamless":         ("JMA (יפני)",              0.7, ["jma_gsm"]),
+    "kma_seamless":         ("KMA (קוריאני)",           0.6, ["kma_gdps"]),
+}
+
+# אנסמבלים (ensemble-api.open-meteo.com).  id -> (שם, משקל, חלופות)
+ENSEMBLE_MODELS = {
+    "ecmwf_ifs025":              ("ECMWF ENS (51 חברים)",   1.6, ["ecmwf_ifs025_ensemble"]),
+    "ecmwf_aifs025":             ("ECMWF AIFS ENS",          1.1, ["ecmwf_aifs025_ensemble"]),
+    "ukmo_global_ensemble_20km": ("UKMO MOGREPS-G",          1.2, []),
+    "icon_seamless":             ("DWD ICON-EPS",            1.0, ["icon_seamless_eps", "icon_global"]),
+    "gfs025":                    ("NOAA GEFS (31 חברים)",    1.0, ["ncep_gefs025"]),
+    "gem_global":                ("ECCC GEPS",               0.8, ["gem_global_ensemble"]),
+}
+
+FORECAST_URL = "https://api.open-meteo.com/v1/forecast"
+ENSEMBLE_URL = "https://ensemble-api.open-meteo.com/v1/ensemble"
+
+# משקל האנסמבל עולה עם טווח החיזוי (ביום 0 הדטרמיניסטי חזק יותר)
+def ensemble_weight(lead_day: int) -> float:
+    return min(0.8, 0.4 + 0.08 * lead_day)
+
+# דרגות סיכון (אחוז מינימלי, מפתח, תווית, צבע)
+LEVELS = [
+    (0,  "none",     "אין סיכוי ממשי",   "#9aa5b1"),
+    (5,  "low",      "סיכוי נמוך",        "#5fa8d3"),
+    (15, "watch",    "מעקב",              "#3a86ff"),
+    (30, "possible", "אפשרי",             "#f4a261"),
+    (50, "likely",   "סביר",              "#e76f51"),
+    (70, "high",     "סבירות גבוהה",      "#d62828"),
+]
+
+# מאיזו דרגה (אינדקס ב-LEVELS) נשלחת התרעה
+ALERT_MIN_LEVEL = 2          # "מעקב" ומעלה = 15%
+HISTORY_MAX_RUNS = 480       # ~60 יום בריצה כל 3 שעות

@@ -1,0 +1,69 @@
+name: Jerusalem snow forecast
+
+on:
+  schedule:
+    # כל 3 שעות (UTC), כמה דקות אחרי שמודלים חדשים נטענים ל-Open-Meteo
+    - cron: "23 */3 * * *"
+  workflow_dispatch:
+    inputs:
+      test_alert:
+        description: "שליחת הודעת בדיקה לכל ערוצי ההתרעה"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: snow-forecast
+  cancel-in-progress: false
+
+jobs:
+  forecast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Unit tests
+        run: |
+          pip install -q pytest
+          python -m pytest -q tests
+
+      - name: Fetch models, compute probability, alert
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
+          DASHBOARD_URL: ${{ vars.DASHBOARD_URL }}
+        run: |
+          if [ "${{ inputs.test_alert }}" = "true" ]; then
+            python -m snow_alert.main --test-alert
+          else
+            python -m snow_alert.main
+          fi
+
+      - name: Commit data
+        run: |
+          git config user.name "snow-bot"
+          git config user.email "snow-bot@users.noreply.github.com"
+          git add docs/data data
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "forecast update $(date -u +%Y-%m-%dT%H:%MZ)"
+            git pull --rebase -X theirs || true
+            git push
+          fi
