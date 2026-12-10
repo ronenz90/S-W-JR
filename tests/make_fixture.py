@@ -50,5 +50,10 @@ for mid in config.ENSEMBLE_MODELS:
 
 out = Path(__file__).parent / "fixtures" / "storm.json"
 out.parent.mkdir(exist_ok=True)
-out.write_text(json.dumps({"det": det, "ens": ens, "failed": {"KMA (קוריאני)": "demo failure"}}))
+import time
+now = int(time.time())
+runs = {n: {"init": now - 3600 * (6 + i), "available": now - 3600 * (2 + i)}
+        for i, n in enumerate([v[0] for v in list(config.DETERMINISTIC_MODELS.values()) + list(config.ENSEMBLE_MODELS.values())])}
+runs["JMA (יפני)"] = {"init": now - 3600 * 30, "available": now - 3600 * 26}
+out.write_text(json.dumps({"det": det, "ens": ens, "runs": runs, "failed": {"KMA (קוריאני)": "demo failure"}}))
 print("wrote", out)

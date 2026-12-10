@@ -52,13 +52,35 @@ DETERMINISTIC_MODELS = {
 
 # אנסמבלים (ensemble-api.open-meteo.com).  id -> (שם, משקל, חלופות)
 ENSEMBLE_MODELS = {
-    "ecmwf_ifs025":              ("ECMWF ENS (51 חברים)",   1.6, ["ecmwf_ifs025_ensemble"]),
+    "ecmwf_ifs025":              ("ECMWF ENS · 51 חברים",   1.6, ["ecmwf_ifs025_ensemble"]),
     "ecmwf_aifs025":             ("ECMWF AIFS ENS",          1.1, ["ecmwf_aifs025_ensemble"]),
     "ukmo_global_ensemble_20km": ("UKMO MOGREPS-G",          1.2, []),
     "icon_seamless":             ("DWD ICON-EPS",            1.0, ["icon_seamless_eps", "icon_global"]),
-    "gfs025":                    ("NOAA GEFS (31 חברים)",    1.0, ["ncep_gefs025"]),
+    "gfs025":                    ("NOAA GEFS · 31 חברים",    1.0, ["ncep_gefs025"]),
     "gem_global":                ("ECCC GEPS",               0.8, ["gem_global_ensemble"]),
 }
+
+# שמות התיקיות של כל מודל במטא-דאטה של Open-Meteo (מועד ריצה ועדכון אחרון)
+META_DOMAINS = {
+    "ecmwf_ifs": ["ecmwf_ifs", "ecmwf_ifs025"],
+    "ecmwf_aifs025_single": ["ecmwf_aifs025_single"],
+    "ukmo_seamless": ["ukmo_global_deterministic_10km"],
+    "icon_seamless": ["dwd_icon", "dwd_icon_global_native"],
+    "gfs_seamless": ["ncep_gfs025", "ncep_gfs013"],
+    "meteofrance_seamless": ["meteofrance_arpege_world025"],
+    "gem_seamless": ["cmc_gem_gdps"],
+    "jma_seamless": ["jma_gsm"],
+    "kma_seamless": ["kma_gdps"],
+}
+META_DOMAINS_ENSEMBLE = {
+    "ecmwf_ifs025": ["ecmwf_ifs025_ensemble"],
+    "ecmwf_aifs025": ["ecmwf_aifs025_ensemble"],
+    "ukmo_global_ensemble_20km": ["ukmo_global_ensemble_20km"],
+    "icon_seamless": ["dwd_icon_eps", "dwd_icon_global_eps_native"],
+    "gfs025": ["ncep_gefs025", "ncep_gefs05"],
+    "gem_global": ["cmc_gem_geps"],
+}
+META_HOSTS = ["https://api.open-meteo.com", "https://ensemble-api.open-meteo.com"]
 
 FORECAST_URL = "https://api.open-meteo.com/v1/forecast"
 ENSEMBLE_URL = "https://ensemble-api.open-meteo.com/v1/ensemble"

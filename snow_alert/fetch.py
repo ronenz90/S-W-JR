@@ -84,6 +84,36 @@ def _fetch_model(url, model_id, alts, variables, elevation):
     raise RuntimeError("; ".join(errors))
 
 
+def _fetch_meta(domains):
+    """מחזיר את meta.json של ריצת המודל האחרונה (זמן אתחול + זמן זמינות)."""
+    for dom in domains:
+        for host in config.META_HOSTS:
+            try:
+                req = urllib.request.Request(f"{host}/data/{dom}/static/meta.json", headers={"User-Agent": UA})
+                with urllib.request.urlopen(req, timeout=20) as r:
+                    m = json.loads(r.read().decode())
+                if m.get("last_run_initialisation_time"):
+                    return m
+            except Exception:  # noqa: BLE001
+                continue
+    return None
+
+
+def fetch_model_runs():
+    """{שם תצוגה: {"init": unix, "available": unix}} לכל מודל שהצלחנו לקרוא."""
+    out = {}
+    for table, models in ((config.META_DOMAINS, config.DETERMINISTIC_MODELS),
+                          (config.META_DOMAINS_ENSEMBLE, config.ENSEMBLE_MODELS)):
+        for mid, (name, _w, _a) in models.items():
+            m = _fetch_meta(table.get(mid, []))
+            if m:
+                out[name] = {
+                    "init": m["last_run_initialisation_time"],
+                    "available": m.get("last_run_availability_time") or m.get("last_run_modification_time"),
+                }
+    return out
+
+
 def fetch_all(elevation=None):
     elevation = elevation or config.LOCATION["elevation"]
     det, ens, failed = {}, {}, {}

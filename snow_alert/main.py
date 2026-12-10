@@ -44,8 +44,13 @@ def run(args):
     if args.offline:
         fx = _load(args.offline, {})
         det, ens, failed = _members_int(fx["det"]), _members_int(fx["ens"]), fx.get("failed", {})
+        runs_raw = fx.get("runs", {})
     else:
         det, ens, failed = fetch.fetch_all()
+        try:
+            runs_raw = fetch.fetch_model_runs()
+        except Exception:  # noqa: BLE001
+            runs_raw = {}
 
     if not det and not ens:
         raise SystemExit("לא התקבלו נתונים מאף מודל: " + json.dumps(failed, ensure_ascii=False))
@@ -70,6 +75,7 @@ def run(args):
             "ensemble_members_total": sum(len(d["members"]) for d in ens.values()),
         },
         "models_failed": failed,
+        "model_runs": _runs_local(runs_raw, tz),
         "levels": [{"min": t, "key": k, "label": l, "color": c} for t, k, l, c in config.LEVELS],
         "days": days,
     }
@@ -98,6 +104,22 @@ def run(args):
 
     _summary(latest, kind, sent, errors)
     return latest
+
+
+def _runs_local(runs_raw, tz):
+    """ממיר זמני unix לשעון ישראל + מסמן ריצה ישנה (מעל 24 שעות)."""
+    out, now = {}, datetime.now(timezone.utc).timestamp()
+    for name, r in runs_raw.items():
+        def loc(ts):
+            return datetime.fromtimestamp(ts, tz).strftime("%Y-%m-%dT%H:%M") if ts else None
+        init = datetime.fromtimestamp(r["init"], timezone.utc)
+        out[name] = {
+            "run": f"{init.strftime('%H')}Z",
+            "init_local": loc(r["init"]),
+            "available_local": loc(r.get("available")),
+            "stale": now - r["init"] > 24 * 3600,
+        }
+    return out
 
 
 def _summary(latest, kind, sent, errors):

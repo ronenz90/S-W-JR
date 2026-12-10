@@ -49,6 +49,7 @@
   .mbar{height:8px;border-radius:4px;background:var(--acc);min-width:2px}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px} @media(max-width:760px){.grid2{grid-template-columns:1fr}}
   .sm{font-size:11px;color:var(--mut);margin-top:2px}
+  .run{color:#7d97b0}.stale{color:#ffb4a8}
   .note{color:var(--mut);font-size:13px;line-height:1.7}
   .pill{display:inline-block;background:#0f2236;border:1px solid var(--line);border-radius:99px;padding:2px 10px;margin:2px;font-size:12px}
   .bad{color:#ff8a80}
@@ -105,6 +106,9 @@ const HEB_DAYS=["ראשון","שני","שלישי","רביעי","חמישי","ש
 const dayName=(d,lead)=> lead===0?"היום":lead===1?"מחר":"יום "+HEB_DAYS[new Date(d+"T12:00").getDay()];
 const shortName=(d,lead)=> lead===0?"היום":lead===1?"מחר":HEB_DAYS[new Date(d+"T12:00").getDay()];
 const fmtDate=d=>{const x=new Date(d+"T12:00");return x.getDate()+"/"+(x.getMonth()+1)};
+const fmtDT=t=>{if(!t)return"–";const [d,h]=t.split("T");const [y,m,dd]=d.split("-");return `${+dd}/${+m} ${h}`;};
+const runInfo=n=>{const r=(LATEST&&LATEST.model_runs||{})[n]; if(!r) return "";
+  return `<div class="sm run${r.stale?" stale":""}">${r.stale?"⚠️ ":"🕒 "}עודכן <span dir="ltr">${fmtDT(r.available_local)}</span> · ריצת <span dir="ltr">${r.run}</span></div>`;};
 let LATEST=null, charts={}, hist=[];
 const hasChart=()=>typeof Chart!=="undefined";
 
@@ -174,7 +178,7 @@ function detail(d){
     const extra=scale==="det"
       ?`<span dir="ltr">T850 ${v.min_t850??"–"}° · Tw ${v.min_tw??"–"}° · ${v.precip}mm</span>`
       :`${v.members} ריצות · קר עילי ${Math.round(v.cold850_frac*100)}%`;
-    return `<tr><td><bdi>${n}</bdi><div class="sm">${extra}</div></td>
+    return `<tr><td><bdi>${n}</bdi><div class="sm">${extra}</div>${runInfo(n)}</td>
       <td style="width:35%"><div class="mbar" style="width:${p}%"></div></td><td><b>${p}%</b></td></tr>`}).join("");
   return `
     <div class="kv">
@@ -217,10 +221,16 @@ function phys(L){
 }
 
 function sources(L){
-  const ok=[...L.models_ok.deterministic,...L.models_ok.ensembles].map(m=>`<span class="pill">✓ <bdi>${m}</bdi></span>`).join("");
-  const bad=Object.keys(L.models_failed||{}).map(m=>`<span class="pill bad">✗ ${m}</span>`).join("");
+  const runs=L.model_runs||{};
+  const row=(m,ok)=>{const r=runs[m];
+    return `<tr><td>${ok?"✓":"<span class='bad'>✗</span>"} <bdi>${m}</bdi></td>
+      <td dir="ltr" style="text-align:right">${r?r.run:"–"}</td>
+      <td dir="ltr" style="text-align:right" class="${r&&r.stale?"bad":""}">${r?fmtDT(r.available_local):"–"}</td></tr>`;};
+  const ok=[...L.models_ok.deterministic,...L.models_ok.ensembles];
+  const bad=Object.keys(L.models_failed||{}).filter(m=>!ok.includes(m));
   document.getElementById("sources").innerHTML=
-    `${ok}${bad}<br>סה"כ ${L.models_ok.ensemble_members_total} ריצות אנסמבל בשקלול.`;
+    `<table><tr><th>מודל</th><th>ריצה</th><th>עודכן (שעון ישראל)</th></tr>${ok.map(m=>row(m,true)).join("")}${bad.map(m=>row(m,false)).join("")}</table>
+     <div style="margin-top:8px">סה"כ ${L.models_ok.ensemble_members_total} ריצות אנסמבל בשקלול · "ריצה" = שעת האתחול של המודל (UTC) · ⚠️ = ריצה ישנה מ-24 שעות</div>`;
 }
 
 load(); setInterval(load,10*60*1000);
