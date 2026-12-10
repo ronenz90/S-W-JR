@@ -1,6 +1,6 @@
 {
- "generated_at_utc": "2026-12-10T05:36Z",
- "generated_at_local": "2026-12-10T07:36",
+ "generated_at_utc": "2026-12-10T06:03Z",
+ "generated_at_local": "2026-12-10T08:02",
  "location": {
   "name": "ירושלים",
   "latitude": 31.778,
@@ -32,9 +32,7 @@
   ],
   "ensemble_members_total": 212
  },
- "models_failed": {
-  "KMA (קוריאני)": "kma_seamless: no valid data; kma_gdps: no valid data"
- },
+ "models_failed": {},
  "model_runs": {
   "ECMWF IFS HRES (אירופי)": {
    "run": "18Z",
@@ -43,9 +41,9 @@
    "stale": false
   },
   "ECMWF AIFS (AI)": {
-   "run": "18Z",
-   "init_local": "2026-12-09T20:00",
-   "available_local": "2026-12-10T01:50",
+   "run": "00Z",
+   "init_local": "2026-12-10T02:00",
+   "available_local": "2026-12-10T07:41",
    "stale": false
   },
   "UKMO (בריטי)": {
@@ -61,9 +59,9 @@
    "stale": false
   },
   "NOAA GFS (אמריקאי)": {
-   "run": "18Z",
-   "init_local": "2026-12-09T20:00",
-   "available_local": "2026-12-10T02:38",
+   "run": "00Z",
+   "init_local": "2026-12-10T02:00",
+   "available_local": "2026-12-10T07:29",
    "stale": false
   },
   "Météo-France ARPEGE": {
@@ -73,22 +71,16 @@
    "stale": false
   },
   "ECCC GEM (קנדי)": {
-   "run": "00Z",
-   "init_local": "2026-05-26T03:00",
-   "available_local": "2026-05-26T08:03",
-   "stale": true
+   "run": "12Z",
+   "init_local": "2026-12-09T14:00",
+   "available_local": "2026-12-09T19:49",
+   "stale": false
   },
   "JMA (יפני)": {
    "run": "18Z",
    "init_local": "2026-12-09T20:00",
    "available_local": "2026-12-10T05:31",
    "stale": false
-  },
-  "KMA (קוריאני)": {
-   "run": "18Z",
-   "init_local": "2026-03-31T21:00",
-   "available_local": "2026-04-01T04:10",
-   "stale": true
   },
   "ECMWF ENS · 51 חברים": {
    "run": "18Z",
@@ -115,9 +107,9 @@
    "stale": false
   },
   "NOAA GEFS · 31 חברים": {
-   "run": "18Z",
-   "init_local": "2026-12-09T20:00",
-   "available_local": "2026-12-10T01:48",
+   "run": "00Z",
+   "init_local": "2026-12-10T02:00",
+   "available_local": "2026-12-10T07:43",
    "stale": false
   },
   "ECCC GEPS": {
@@ -179,20 +171,20 @@
    "color": "#9aa5b1",
    "agreement": "הסכמה – אין שלג",
    "models_supporting": "0/8",
-   "min_t2": 3.8,
-   "median_min_t2": 6.0,
-   "median_max_t2": 11.0,
-   "cloud_cover": 57.0,
+   "min_t2": 4.3,
+   "median_min_t2": 6.3,
+   "median_max_t2": 10.8,
+   "cloud_cover": 55.0,
    "median_min_t850": 2.5,
-   "median_precip_mm": 0.3,
+   "median_precip_mm": 0.2,
    "snow_cm_estimate": 0.0,
    "deterministic": {
     "ECMWF IFS HRES (אירופי)": {
      "score": 0.0,
-     "min_t2": 5.2,
+     "min_t2": 6.3,
      "max_t2": 12.1,
-     "cloud": 35.55,
-     "min_tw": 5.01,
+     "cloud": 36.9,
+     "min_tw": 5.02,
      "min_t850": null,
      "precip": 0.2,
      "snow_cm": 0,
@@ -200,12 +192,12 @@
     },
     "ECMWF AIFS (AI)": {
      "score": 0.0,
-     "min_t2": 6.1,
-     "max_t2": 11.6,
-     "cloud": 53.55,
-     "min_tw": 4.81,
+     "min_t2": 6.4,
+     "max_t2": 11.7,
+     "cloud": 52.3,
+     "min_tw": 5.01,
      "min_t850": 2.7,
-     "precip": 0.68,
+     "precip": 0.61,
      "snow_cm": 0,
      "cold850": false
     },
@@ -213,7 +205,7 @@
      "score": 0.0,
      "min_t2": 5.9,
      "max_t2": 10.2,
-     "cloud": 60.82,
+     "cloud": 57.7,
      "min_tw": 4.97,
      "min_t850": 2.5,
      "precip": 0.1,
@@ -222,10 +214,10 @@
     },
     "DWD ICON (גרמני)": {
      "score": 0.0,
-     "min_t2": 6.5,
-     "max_t2": 11.5,
-     "cloud": 80.91,
-     "min_tw": 4.69,
+     "min_t2": 6.9,
+     "max_t2": 11.0,
+     "cloud": 73.6,
+     "min_tw": 4.97,
      "min_t850": 2.1,
      "precip": 0.0,
      "snow_cm": 0,
@@ -233,12 +225,12 @@
     },
     "NOAA GFS (אמריקאי)": {
      "score": 0.0,
-     "min_t2": 7.3,
-     "max_t2": 10.7,
-     "cloud": 69.55,
-     "min_tw": 5.43,
+     "min_t2": 7.5,
+     "max_t2": 10.5,
+     "cloud": 59.0,
+     "min_tw": 5.53,
      "min_t850": 2.1,
-     "precip": 0.9,
+     "precip": 1.1,
      "snow_cm": 0,
      "cold850": false
     },
@@ -246,7 +238,7 @@
      "score": 0.0,
      "min_t2": 5.6,
      "max_t2": 11.3,
-     "cloud": 41.27,
+     "cloud": 36.0,
      "min_tw": 4.59,
      "min_t850": 2.7,
      "precip": 0.0,
@@ -255,12 +247,12 @@
     },
     "ECCC GEM (קנדי)": {
      "score": 0.0,
-     "min_t2": 3.8,
-     "max_t2": 9.7,
-     "cloud": 26.55,
-     "min_tw": 3.52,
-     "min_t850": 2.5,
-     "precip": 0.5,
+     "min_t2": 4.3,
+     "max_t2": 9.8,
+     "cloud": 20.0,
+     "min_tw": 4.02,
+     "min_t850": 2.3,
+     "precip": 0.1,
      "snow_cm": 0,
      "cold850": false
     },
@@ -268,10 +260,10 @@
      "score": 0.0,
      "min_t2": 6.9,
      "max_t2": 9.6,
-     "cloud": 77.91,
+     "cloud": 77.5,
      "min_tw": 4.16,
-     "min_t850": 2.7,
-     "precip": 1.18,
+     "min_t850": 2.8,
+     "precip": 1.13,
      "snow_cm": 0,
      "cold850": false
     }
@@ -335,11 +327,11 @@
    "color": "#9aa5b1",
    "agreement": "הסכמה – אין שלג",
    "models_supporting": "0/8",
-   "min_t2": 3.4,
-   "median_min_t2": 5.7,
+   "min_t2": 3.2,
+   "median_min_t2": 5.8,
    "median_max_t2": 12.8,
    "cloud_cover": 20.0,
-   "median_min_t850": 4.7,
+   "median_min_t850": 4.6,
    "median_precip_mm": 0.0,
    "snow_cm_estimate": 0.0,
    "deterministic": {
@@ -356,11 +348,11 @@
     },
     "ECMWF AIFS (AI)": {
      "score": 0.0,
-     "min_t2": 5.8,
-     "max_t2": 14.0,
-     "cloud": 25.91,
-     "min_tw": 3.79,
-     "min_t850": 4.7,
+     "min_t2": 5.9,
+     "max_t2": 14.1,
+     "cloud": 34.18,
+     "min_tw": 3.69,
+     "min_t850": 4.5,
      "precip": 0.0,
      "snow_cm": 0,
      "cold850": false
@@ -378,21 +370,21 @@
     },
     "DWD ICON (גרמני)": {
      "score": 0.0,
-     "min_t2": 6.7,
+     "min_t2": 6.4,
      "max_t2": 12.7,
      "cloud": 28.91,
-     "min_tw": 4.06,
-     "min_t850": 4.9,
+     "min_tw": 3.78,
+     "min_t850": 4.7,
      "precip": 0.0,
      "snow_cm": 0,
      "cold850": false
     },
     "NOAA GFS (אמריקאי)": {
      "score": 0.0,
-     "min_t2": 6.3,
-     "max_t2": 12.5,
-     "cloud": 0.73,
-     "min_tw": 4.29,
+     "min_t2": 6.2,
+     "max_t2": 12.4,
+     "cloud": 6.64,
+     "min_tw": 4.28,
      "min_t850": 4.2,
      "precip": 0.0,
      "snow_cm": 0,
@@ -411,11 +403,11 @@
     },
     "ECCC GEM (קנדי)": {
      "score": 0.0,
-     "min_t2": 3.6,
-     "max_t2": 10.3,
+     "min_t2": 3.2,
+     "max_t2": 10.2,
      "cloud": 19.64,
-     "min_tw": 2.9,
-     "min_t850": 4.7,
+     "min_tw": 2.41,
+     "min_t850": 4.6,
      "precip": 0.0,
      "snow_cm": 0,
      "cold850": false
@@ -494,8 +486,8 @@
    "min_t2": 1.6,
    "median_min_t2": 5.8,
    "median_max_t2": 13.7,
-   "cloud_cover": 37.0,
-   "median_min_t850": 6.5,
+   "cloud_cover": 36.0,
+   "median_min_t850": 6.6,
    "median_precip_mm": 0.0,
    "snow_cm_estimate": 0.0,
    "deterministic": {
@@ -513,11 +505,11 @@
     "ECMWF AIFS (AI)": {
      "score": 0.0,
      "min_t2": 6.1,
-     "max_t2": 13.5,
-     "cloud": 64.0,
+     "max_t2": 13.6,
+     "cloud": 56.36,
      "min_tw": 3.25,
-     "min_t850": 6.5,
-     "precip": 0.6,
+     "min_t850": 6.9,
+     "precip": 0.78,
      "snow_cm": 0,
      "cold850": false
     },
@@ -545,10 +537,10 @@
     },
     "NOAA GFS (אמריקאי)": {
      "score": 0.0,
-     "min_t2": 6.5,
+     "min_t2": 6.4,
      "max_t2": 13.5,
-     "cloud": 33.64,
-     "min_tw": 3.96,
+     "cloud": 31.82,
+     "min_tw": 3.95,
      "min_t850": 6.3,
      "precip": 0.0,
      "snow_cm": 0,
@@ -568,10 +560,10 @@
     "ECCC GEM (קנדי)": {
      "score": 0.0,
      "min_t2": 1.6,
-     "max_t2": 10.7,
+     "max_t2": 10.3,
      "cloud": 30.18,
      "min_tw": 0.25,
-     "min_t850": 7.0,
+     "min_t850": 6.8,
      "precip": 0.0,
      "snow_cm": 0.0,
      "cold850": false
@@ -647,11 +639,11 @@
    "color": "#9aa5b1",
    "agreement": "הסכמה – אין שלג",
    "models_supporting": "0/8",
-   "min_t2": 2.1,
+   "min_t2": 2.2,
    "median_min_t2": 5.9,
-   "median_max_t2": 13.0,
+   "median_max_t2": 12.9,
    "cloud_cover": 3.0,
-   "median_min_t850": 4.5,
+   "median_min_t850": 4.6,
    "median_precip_mm": 0.0,
    "snow_cm_estimate": 0.0,
    "deterministic": {
@@ -669,11 +661,11 @@
     "ECMWF AIFS (AI)": {
      "score": 0.0,
      "min_t2": 6.6,
-     "max_t2": 13.7,
+     "max_t2": 13.6,
      "cloud": 18.09,
-     "min_tw": 4.58,
+     "min_tw": 4.49,
      "min_t850": 4.7,
-     "precip": 0.0,
+     "precip": 0.06,
      "snow_cm": 0,
      "cold850": false
     },
@@ -701,10 +693,10 @@
     },
     "NOAA GFS (אמריקאי)": {
      "score": 0.0,
-     "min_t2": 7.0,
+     "min_t2": 7.2,
      "max_t2": 12.5,
-     "cloud": 19.09,
-     "min_tw": 3.74,
+     "cloud": 10.09,
+     "min_tw": 3.44,
      "min_t850": 4.6,
      "precip": 0.0,
      "snow_cm": 0,
@@ -723,11 +715,11 @@
     },
     "ECCC GEM (קנדי)": {
      "score": 0.0,
-     "min_t2": 2.1,
-     "max_t2": 12.9,
+     "min_t2": 2.2,
+     "max_t2": 12.4,
      "cloud": 2.36,
-     "min_tw": 1.22,
-     "min_t850": 4.5,
+     "min_tw": 1.4,
+     "min_t850": 4.9,
      "precip": 0.0,
      "snow_cm": 0,
      "cold850": false
@@ -807,7 +799,7 @@
    "median_min_t2": 7.0,
    "median_max_t2": 11.6,
    "cloud_cover": 64.0,
-   "median_min_t850": 3.6,
+   "median_min_t850": 3.5,
    "median_precip_mm": 1.8,
    "snow_cm_estimate": 0.0,
    "deterministic": {
@@ -824,12 +816,12 @@
     },
     "ECMWF AIFS (AI)": {
      "score": 0.0,
-     "min_t2": 7.0,
-     "max_t2": 12.4,
-     "cloud": 67.0,
-     "min_tw": 4.76,
-     "min_t850": 4.1,
-     "precip": 3.54,
+     "min_t2": 7.5,
+     "max_t2": 12.0,
+     "cloud": 67.55,
+     "min_tw": 4.84,
+     "min_t850": 3.6,
+     "precip": 5.28,
      "snow_cm": 0,
      "cold850": false
     },
@@ -857,12 +849,12 @@
     },
     "NOAA GFS (אמריקאי)": {
      "score": 0.0,
-     "min_t2": 8.0,
-     "max_t2": 12.0,
-     "cloud": 79.64,
-     "min_tw": 4.07,
+     "min_t2": 7.8,
+     "max_t2": 12.5,
+     "cloud": 84.0,
+     "min_tw": 3.55,
      "min_t850": 3.7,
-     "precip": 0.6,
+     "precip": 0.3,
      "snow_cm": 0,
      "cold850": false
     },
@@ -882,8 +874,8 @@
      "min_t2": 3.0,
      "max_t2": 12.3,
      "cloud": 35.45,
-     "min_tw": 1.61,
-     "min_t850": 3.6,
+     "min_tw": 1.88,
+     "min_t850": 3.0,
      "precip": 0.9,
      "snow_cm": 0,
      "cold850": false
@@ -962,8 +954,8 @@
    "min_t2": 2.0,
    "median_min_t2": 5.7,
    "median_max_t2": 12.0,
-   "cloud_cover": 35.0,
-   "median_min_t850": 3.5,
+   "cloud_cover": 47.0,
+   "median_min_t850": 3.2,
    "median_precip_mm": 0.0,
    "snow_cm_estimate": 0,
    "deterministic": {
@@ -980,11 +972,11 @@
     },
     "ECMWF AIFS (AI)": {
      "score": 0.0,
-     "min_t2": 6.6,
-     "max_t2": 12.8,
-     "cloud": 35.09,
-     "min_tw": 5.05,
-     "min_t850": 3.9,
+     "min_t2": 6.8,
+     "max_t2": 12.6,
+     "cloud": 41.09,
+     "min_tw": 4.5,
+     "min_t850": 3.6,
      "precip": 0.3,
      "snow_cm": 0,
      "cold850": false
@@ -1013,10 +1005,10 @@
     },
     "NOAA GFS (אמריקאי)": {
      "score": 0.0,
-     "min_t2": 6.9,
-     "max_t2": 11.4,
-     "cloud": 30.55,
-     "min_tw": 3.96,
+     "min_t2": 7.5,
+     "max_t2": 12.4,
+     "cloud": 59.73,
+     "min_tw": 6.08,
      "min_t850": 4.0,
      "precip": 0.0,
      "snow_cm": 0,
@@ -1028,7 +1020,7 @@
      "max_t2": 12.0,
      "cloud": 19.64,
      "min_tw": 0.96,
-     "min_t850": 3.6,
+     "min_t850": 2.7,
      "precip": 0.0,
      "snow_cm": 0,
      "cold850": false
