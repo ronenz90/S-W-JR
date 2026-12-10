@@ -55,5 +55,5 @@ now = int(time.time())
 runs = {n: {"init": now - 3600 * (6 + i), "available": now - 3600 * (2 + i)}
         for i, n in enumerate([v[0] for v in list(config.DETERMINISTIC_MODELS.values()) + list(config.ENSEMBLE_MODELS.values())])}
 runs["JMA (יפני)"] = {"init": now - 3600 * 30, "available": now - 3600 * 26}
-out.write_text(json.dumps({"det": det, "ens": ens, "runs": runs, "failed": {"KMA (קוריאני)": "demo failure"}}))
+out.write_text(json.dumps({"det": det, "ens": ens, "runs": runs, "failed": {}}))
 print("wrote", out)

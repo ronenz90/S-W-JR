@@ -47,7 +47,6 @@ DETERMINISTIC_MODELS = {
     "meteofrance_seamless": ("Météo-France ARPEGE",     1.0, ["meteofrance_arpege_world"]),
     "gem_seamless":         ("ECCC GEM (קנדי)",         0.8, ["gem_global"]),
     "jma_seamless":         ("JMA (יפני)",              0.7, ["jma_gsm"]),
-    "kma_seamless":         ("KMA (קוריאני)",           0.6, ["kma_gdps"]),
 }
 
 # אנסמבלים (ensemble-api.open-meteo.com).  id -> (שם, משקל, חלופות)
@@ -68,9 +67,8 @@ META_DOMAINS = {
     "icon_seamless": ["dwd_icon", "dwd_icon_global_native"],
     "gfs_seamless": ["ncep_gfs025", "ncep_gfs013"],
     "meteofrance_seamless": ["meteofrance_arpege_world025"],
-    "gem_seamless": ["cmc_gem_gdps"],
+    "gem_seamless": ["cmc_gem_gdps_15km", "cmc_gem_gdps"],
     "jma_seamless": ["jma_gsm"],
-    "kma_seamless": ["kma_gdps"],
 }
 META_DOMAINS_ENSEMBLE = {
     "ecmwf_ifs025": ["ecmwf_ifs025_ensemble"],

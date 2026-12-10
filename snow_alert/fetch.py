@@ -1,4 +1,4 @@
-"""שליפת נתונים מ-Open-Meteo (שמאגד את המודלים של ECMWF, NOAA, DWD, UKMO, Météo-France, ECCC, JMA, KMA)."""
+"""שליפת נתונים מ-Open-Meteo (שמאגד את המודלים של ECMWF, NOAA, DWD, UKMO, Météo-France, ECCC, JMA)."""
 import json
 import re
 import time
@@ -85,18 +85,22 @@ def _fetch_model(url, model_id, alts, variables, elevation):
 
 
 def _fetch_meta(domains):
-    """מחזיר את meta.json של ריצת המודל האחרונה (זמן אתחול + זמן זמינות)."""
+    """בודק את כל התיקיות האפשריות של המודל ומחזיר את meta.json של הריצה העדכנית ביותר
+    (חלק מהתיקיות הן גרסאות ישנות שהפסיקו להתעדכן)."""
+    best = None
     for dom in domains:
         for host in config.META_HOSTS:
             try:
                 req = urllib.request.Request(f"{host}/data/{dom}/static/meta.json", headers={"User-Agent": UA})
                 with urllib.request.urlopen(req, timeout=20) as r:
                     m = json.loads(r.read().decode())
-                if m.get("last_run_initialisation_time"):
-                    return m
             except Exception:  # noqa: BLE001
                 continue
-    return None
+            if m.get("last_run_initialisation_time"):
+                if not best or m["last_run_initialisation_time"] > best["last_run_initialisation_time"]:
+                    best = m
+                break
+    return best
 
 
 def fetch_model_runs():
