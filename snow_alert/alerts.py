@@ -61,12 +61,13 @@ def decide(days, state):
     return kind, (ups or downs), new_state
 
 
-def build_message(kind, days, changed):
+def build_message(kind, days, changed, ims_warnings=None):
     head = {
         "up": "❄️ התרעת שלג – ירושלים",
         "down": "🔽 עדכון: הסיכוי לשלג בירושלים ירד",
         "clear": "✅ ביטול: אין עוד סיכוי ממשי לשלג בירושלים",
         "test": "🧪 הודעת בדיקה – מערכת השלג",
+        "ims": "⚠️ אזהרת שלג מהשירות המטאורולוגי – אזור ירושלים",
     }[kind]
     lines = [head, ""]
     changed_dates = {d["date"] for d in changed}
@@ -75,8 +76,13 @@ def build_message(kind, days, changed):
         extra = ""
         if d.get("snow_cm_estimate"):
             extra = f" | הצטברות משוערת ~{d['snow_cm_estimate']} ס\"מ"
+        ims = (d.get("ims") or {}).get("snow_label")
+        if ims:
+            extra += f" | שמ\"ט: {ims}"
         lines.append(f"{mark}{day_name(d['date'], d['lead_days'])}: {d['probability']:.0f}% – {d['label']}"
                      f" ({d['agreement']}, {d['models_supporting']} מודלים){extra}")
+    for w in ims_warnings or []:
+        lines += ["", f"⚠️ אזהרת שמ\"ט: {w.get('title') or ''}", (w.get("text") or "")[:600]]
     url = dashboard_url()
     if url:
         lines += ["", f"לוח מלא: {url}"]
@@ -148,7 +154,7 @@ def github_issue(text, kind, state):
     api = f"https://api.github.com/repos/{repo}"
     h = {"Authorization": f"Bearer {tok}", "Accept": "application/vnd.github+json"}
     num = state.get("issue_number")
-    if kind == "up" and not num:
+    if kind in ("up", "ims") and not num:
         title = f"❄️ אירוע שלג אפשרי בירושלים – {datetime.now().strftime('%d/%m/%Y')}"
         res = _post(f"{api}/issues", {"title": title, "body": text, "labels": ["snow-alert"]}, h)
         state["issue_number"] = res.get("number")

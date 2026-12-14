@@ -45,12 +45,14 @@ def run(args):
         fx = _load(args.offline, {})
         det, ens, failed = _members_int(fx["det"]), _members_int(fx["ens"]), fx.get("failed", {})
         runs_raw = fx.get("runs", {})
+        ims = fx.get("ims")
     else:
         det, ens, failed = fetch.fetch_all()
         try:
             runs_raw = fetch.fetch_model_runs()
         except Exception:  # noqa: BLE001
             runs_raw = {}
+        ims = fetch.fetch_ims()
 
     if not det and not ens:
         raise SystemExit("לא התקבלו נתונים מאף מודל: " + json.dumps(failed, ensure_ascii=False))
@@ -60,6 +62,8 @@ def run(args):
     high_map = {d["date"]: d["probability"] for d in days_high}
     for d in days:
         d["probability_high_neighborhoods"] = high_map.get(d["date"])
+
+    _apply_ims(days, ims)
 
     max_day = max(days, key=lambda d: d["probability"]) if days else None
     latest = {
@@ -76,6 +80,14 @@ def run(args):
         },
         "models_failed": failed,
         "model_runs": _runs_local(runs_raw, tz),
+        "ims": None if not ims else {
+            "description": ims.get("description"),
+            "warnings": ims.get("warnings", []),
+            "error": ims.get("error"),
+            "created": max((v["created"] for v in ims.get("days", {}).values() if v.get("created")), default=None),
+            "page_url": config.IMS["page_url"],
+            "ai_page_url": config.IMS["ai_page_url"],
+        },
         "levels": [{"min": t, "key": k, "label": l, "color": c} for t, k, l, c in config.LEVELS],
         "days": days,
     }
@@ -94,16 +106,43 @@ def run(args):
         sent, errors = alerts.dispatch("test", alerts.build_message("test", days, []), state)
     else:
         kind, changed, state = alerts.decide(days, state)
-        if kind and not args.dry_run:
-            sent, errors = alerts.dispatch(kind, alerts.build_message(kind, days, changed), state)
-        elif kind:
-            print(alerts.build_message(kind, days, changed))
+        snow_warn = [w for w in (ims or {}).get("warnings", []) if w.get("snow")]
+        new_warn = [w for w in snow_warn if w["id"] not in state.get("ims_warned", [])]
+        if new_warn and not kind:
+            kind = "ims"
+        state["ims_warned"] = [w["id"] for w in snow_warn]
+        if kind:
+            msg = alerts.build_message(kind, days, changed, snow_warn)
+            if args.dry_run:
+                print(msg)
+            else:
+                sent, errors = alerts.dispatch(kind, msg, state)
     state["last_run"] = now_local
     if not args.dry_run:
         _save(STATE, state)
 
     _summary(latest, kind, sent, errors)
     return latest
+
+
+def _apply_ims(days, ims):
+    """מצמיד לכל יום את תחזית השמ"ט, ואם החזאים צופים שלג – מרים את האחוז לרצפה."""
+    if not ims:
+        return
+    for d in days:
+        it = ims.get("days", {}).get(d["date"])
+        if not it:
+            continue
+        sc = it.get("snow_code")
+        d["ims"] = {**it, "snow_label": config.IMS_SNOW_CODES.get(sc)}
+        floor = config.IMS_SNOW_FLOOR.get(sc)
+        if floor and d["probability"] < floor:
+            d["probability_models"] = d["probability"]
+            d["probability"] = float(floor)
+            d["probability_high_neighborhoods"] = max(d.get("probability_high_neighborhoods") or 0, floor)
+            d["ims_floor_applied"] = True
+            idx, key, label, color = scoring.level_for(d["probability"])
+            d.update(level_index=idx, level=key, label=label, color=color)
 
 
 def _runs_local(runs_raw, tz):

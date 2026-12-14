@@ -100,3 +100,19 @@ LEVELS = [
 # מאיזו דרגה (אינדקס ב-LEVELS) נשלחת התרעה
 ALERT_MIN_LEVEL = 2          # "מעקב" ומעלה = 15%
 HISTORY_MAX_RUNS = 480       # ~60 יום בריצה כל 3 שעות
+
+
+# ---------- השירות המטאורולוגי (שמ"ט) ----------
+# תחזית העיר הרשמית (כולל קודי שלג) והאזהרות לאזור ירושלים
+IMS = {
+    "enabled": True,
+    "forecast_url": "https://ims.gov.il/he/full_forecast_data/{lid}",
+    "warnings_url": "https://ims.gov.il/he/warnings",
+    "location_id": 1,        # ירושלים
+    "region_id": "118",      # אזור האזהרות של ירושלים
+    "page_url": "https://ims.gov.il/he/city/1",
+    "ai_page_url": "https://ims.gov.il/he/AIForecast",
+}
+IMS_SNOW_CODES = {1520: "שלג כבד", 1060: "שלג", 1070: "שלג קל", 1080: "שלג מעורב בגשם"}
+# כשהחזאים של השמ"ט צופים שלג – האחוז שלנו לא יירד מתחת לרצפה הזו
+IMS_SNOW_FLOOR = {1520: 70, 1060: 60, 1070: 40, 1080: 35}

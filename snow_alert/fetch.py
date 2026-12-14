@@ -134,3 +134,103 @@ def fetch_all(elevation=None):
             failed[name] = str(e)[:300]
         time.sleep(0.5)
     return det, ens, failed
+
+
+# ---------- השירות המטאורולוגי ----------
+
+def _get_json(url):
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (jerusalem-snow-alert)",
+                                               "Accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.loads(r.read().decode())
+
+
+def parse_ims_forecast(raw):
+    """{date: {code, min, max, snow_code, snow_hours, rain_chance, created}}"""
+    data = raw.get("data", raw) or {}
+    out, desc = {}, None
+    for date, day in data.items():
+        if not isinstance(day, dict) or len(date) != 10:
+            continue
+        daily = day.get("daily") or {}
+        hourly = day.get("hourly") or {}
+        codes = []
+        rain_ch, created = [], []
+        for h in hourly.values():
+            try:
+                codes.append(int(h.get("weather_code")))
+            except (TypeError, ValueError):
+                pass
+            try:
+                rain_ch.append(int(h.get("rain_chance")))
+            except (TypeError, ValueError):
+                pass
+            if h.get("created"):
+                created.append(h["created"])
+        try:
+            dcode = int(daily.get("weather_code"))
+        except (TypeError, ValueError):
+            dcode = None
+        snow_codes = [c for c in [dcode, *codes] if c in config.IMS_SNOW_CODES]
+        # הקוד "החמור" ביותר מבין קודי השלג
+        order = list(config.IMS_SNOW_FLOOR)  # כבד → קל
+        snow_code = min(snow_codes, key=order.index) if snow_codes else None
+        def _i(x):
+            try:
+                return int(x)
+            except (TypeError, ValueError):
+                return None
+        out[date] = {
+            "code": dcode,
+            "min": _i(daily.get("minimum_temperature")),
+            "max": _i(daily.get("maximum_temperature")),
+            "snow_code": snow_code,
+            "snow_slots": sum(c in config.IMS_SNOW_CODES for c in codes),
+            "rain_chance": max(rain_ch) if rain_ch else None,
+            "created": max(created) if created else None,
+        }
+        if desc is None:
+            desc = ((day.get("country") or {}).get("description") or "").strip() or None
+    return out, desc
+
+
+def parse_ims_warnings(raw, region_id):
+    data = (raw.get("data", raw) or {}).get("full_warnings_data") or {}
+    seen, out = set(), []
+    for per_day in data.values():
+        if not isinstance(per_day, dict):
+            continue
+        for a in (per_day.get("r-" + str(region_id)) or {}).values():
+            key = a.get("alert_id") or a.get("wid")
+            if key in seen:
+                continue
+            seen.add(key)
+            text = (a.get("text_full") or a.get("text") or a.get("full_he") or "").strip()
+            out.append({
+                "id": str(key),
+                "severity": a.get("severity_id"),
+                "type": a.get("warning_type_id"),
+                "title": (a.get("full_he") or a.get("text") or "").strip(),
+                "text": text,
+                "from": a.get("valid_from"),
+                "to": a.get("valid_to"),
+                "snow": "שלג" in text or "שלג" in (a.get("full_he") or ""),
+            })
+    return out
+
+
+def fetch_ims():
+    """מחזיר {"days":..., "description":..., "warnings":[...], "error":...}"""
+    if not config.IMS.get("enabled"):
+        return None
+    res = {"days": {}, "description": None, "warnings": [], "error": None}
+    try:
+        raw = _get_json(config.IMS["forecast_url"].format(lid=config.IMS["location_id"]))
+        res["days"], res["description"] = parse_ims_forecast(raw)
+    except Exception as e:  # noqa: BLE001
+        res["error"] = f"forecast: {e}"[:200]
+    try:
+        res["warnings"] = parse_ims_warnings(_get_json(config.IMS["warnings_url"]), config.IMS["region_id"])
+    except Exception as e:  # noqa: BLE001
+        res["error"] = ((res["error"] or "") + f" warnings: {e}")[:300]
+    return res

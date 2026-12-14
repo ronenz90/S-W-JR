@@ -32,6 +32,13 @@
   .col .pc{font-weight:800;font-size:15px}
   .col .pr{font-size:10.5px;color:var(--mut);min-height:14px}
   .col .lb{font-size:10.5px;color:var(--mut);line-height:1.2;min-height:26px}
+  .col .im{font-size:15px;min-height:20px;border-top:1px dashed var(--line);padding-top:6px;width:80%}
+  .col .imt{font-size:9.5px;color:var(--mut);display:block}
+  .warn{background:#3a1d1d;border:1px solid #a8433b;border-radius:14px;padding:12px 14px;margin:16px 0 0;font-size:13.5px;line-height:1.6}
+  .warn.snow{background:#123049;border-color:#7cc6fe}
+  .warn b{display:block;font-size:15px;margin-bottom:2px}
+  .imsbox{background:#0f2236;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0 6px;font-size:13px;line-height:1.6}
+  .imsbox b{font-size:15px}
   #detail{padding:14px 16px 16px;border-top:1px solid var(--line)}
   #detail h3{margin:0 0 4px;font-size:16px}
   @media(max-width:420px){.col .ic{font-size:23px}.col .dn{font-size:12.5px}.col .lb{display:none}}
@@ -70,6 +77,7 @@
     </div>
   </header>
 
+  <div id="warnings"></div>
   <div class="week"><h2>תחזית ל-6 ימים · לחצו על יום לפירוט</h2><div class="strip" id="days"></div><div id="detail"></div></div>
 
   <div class="grid2">
@@ -95,6 +103,7 @@
     לכל יום נלקח החלון התלת-שעתי החזק ביותר. התוצאות של המודלים הדטרמיניסטיים (ECMWF, UKMO, ICON, GFS, ARPEGE, GEM, JMA ועוד)
     משוקללות לפי איכות היסטורית, וכך גם האנסמבלים (מאות ריצות מקבילות). ככל שהטווח רחוק יותר – משקל האנסמבלים עולה.
     <br><b>שכונות גבוהות</b> = תרחיש של +100 מ' (גילה, רמות, הר חומה, ארמון הנציב).
+    <br><b>השירות המטאורולוגי</b>: תחזית החזאים לירושלים מוצגת בשורה "שמ"ט" בכל יום. כשהם צופים שלג, האחוז לא יורד מתחת ל-35%–70% (לפי עוצמת השלג בתחזית), ואזהרות השמ"ט לאזור מוצגות בראש הדף.
     <br><b>אוויר קר עילי</b> = אחוז ריצות האנסמבל שבהן T850 ≤ ‎-4°C – סימן מוקדם, גם לפני שהמשקעים ברורים.
     <br><br>⚠️ זהו כלי עזר בלבד ואינו מחליף את תחזית <a href="https://ims.gov.il" style="color:var(--acc)">השירות המטאורולוגי</a>.
     נתונים: <a href="https://open-meteo.com" style="color:var(--acc)">Open-Meteo</a> (CC BY 4.0).
@@ -109,6 +118,8 @@ const fmtDate=d=>{const x=new Date(d+"T12:00");return x.getDate()+"/"+(x.getMont
 const fmtDT=t=>{if(!t)return"–";const [d,h]=t.split("T");const [y,m,dd]=d.split("-");return `${+dd}/${+m} ${h}`;};
 const runInfo=n=>{const r=(LATEST&&LATEST.model_runs||{})[n]; if(!r) return "";
   return `<div class="sm run${r.stale?" stale":""}">${r.stale?"⚠️ ":"🕒 "}עודכן <span dir="ltr">${fmtDT(r.available_local)}</span> · ריצת <span dir="ltr">${r.run}</span></div>`;};
+const IMS_CODES={1250:["☀️","בהיר"],1220:["⛅","מעונן חלקית"],1230:["☁️","מעונן"],1570:["🌫️","אובך"],1010:["🌪️","סופת חול"],1160:["🌫️","ערפל"],1310:["🌡️","חם"],1580:["🔥","חם מאוד"],1270:["💦","הביל"],1320:["🥶","קר"],1590:["🥶","קר מאוד"],1300:["❄️","קרה"],1530:["🌦️","מעונן חלקית, ייתכן גשם"],1540:["🌥️","מעונן, ייתכן גשם"],1560:["🌦️","גשם קל"],1140:["🌧️","גשום"],1020:["⛈️","סופות רעמים"],1510:["🌬️","סוער"],1260:["💨","רוחות חזקות"],1080:["🌨️","שלג מעורב בגשם"],1070:["🌨️","שלג קל"],1060:["❄️","שלג"],1520:["❄️","שלג כבד"]};
+const imsCode=d=>{const i=d.ims; if(!i) return null; const c=i.snow_code||i.code; return IMS_CODES[c]?{c,e:IMS_CODES[c][0],t:IMS_CODES[c][1]}:null;};
 let LATEST=null, charts={}, hist=[];
 const hasChart=()=>typeof Chart!=="undefined";
 
@@ -152,12 +163,16 @@ function render(L,H){
       <div class="vt"><i style="height:${Math.max(d.probability,3)}%;background:${d.color}"></i></div>
       <div class="pc" style="color:${d.color}">${Math.round(d.probability)}%</div>
       <div class="pr">${pr>=0.1?`💧<span dir="ltr">${pr<10?pr:Math.round(pr)}</span>`:""}</div>
-      <div class="lb">${d.label}</div>`;
+      <div class="lb">${d.label}</div>
+      <div class="im" title="השירות המטאורולוגי">${imsCode(d)?`<span class="imt">שמ"ט</span> ${imsCode(d).e}`:""}</div>`;
     c.onclick=()=>select(i);
     cols.push(c); box.appendChild(c);
   });
   const best=L.days.reduce((bi,d,i)=>d.probability>L.days[bi].probability?i:bi,0);
   select(best);
+  const W=(L.ims&&L.ims.warnings)||[];
+  document.getElementById("warnings").innerHTML=W.map(w=>`<div class="warn${w.snow?" snow":""}"><b>${w.snow?"❄️":"⚠️"} אזהרת השירות המטאורולוגי${w.title?": "+w.title:""}</b>${w.text||""}
+    ${w.from?`<div class="sm" dir="ltr" style="text-align:right">${w.from} → ${w.to||""}</div>`:""}</div>`).join("");
   sources(L);
   if(hasChart()){trend(H,L); phys(L);}
 }
@@ -180,7 +195,11 @@ function detail(d){
       :`${v.members} ריצות · קר עילי ${Math.round(v.cold850_frac*100)}%`;
     return `<tr><td><bdi>${n}</bdi><div class="sm">${extra}</div>${runInfo(n)}</td>
       <td style="width:35%"><div class="mbar" style="width:${p}%"></div></td><td><b>${p}%</b></td></tr>`}).join("");
-  return `
+  const ic=imsCode(d), i=d.ims;
+  const imsHtml=i?`<div class="imsbox">🇮🇱 <b>השירות המטאורולוגי:</b> ${ic?ic.e+" "+ic.t:"–"}
+      ${i.max!=null?` · מקס' <span dir="ltr">${i.max}°</span> מינ' <span dir="ltr">${i.min}°</span>`:""}${i.rain_chance!=null?` · סיכוי גשם ${i.rain_chance}%`:""}
+      ${d.ims_floor_applied?`<br>⬆️ האחוז הועלה מ-${Math.round(d.probability_models)}% (מודלים) ל-${Math.round(d.probability)}% כי החזאים צופים שלג`:""}</div>`:"";
+  return imsHtml+`
     <div class="kv">
       <div>שכונות גבוהות<b>${Math.round(d.probability_high_neighborhoods??0)}%</b></div>
       <div>אוויר קר עילי<b>${d.cold_air_850_probability??"–"}%</b></div>
@@ -228,8 +247,13 @@ function sources(L){
       <td dir="ltr" style="text-align:right" class="${r&&r.stale?"bad":""}">${r?fmtDT(r.available_local):"–"}</td></tr>`;};
   const ok=[...L.models_ok.deterministic,...L.models_ok.ensembles];
   const bad=Object.keys(L.models_failed||{}).filter(m=>!ok.includes(m));
+  const I=L.ims;
+  const imsRow=I?`<tr><td>${I.error&&!I.created?"<span class='bad'>✗</span>":"✓"} השירות המטאורולוגי (תחזית העיר)</td><td>חזאי</td>
+      <td dir="ltr" style="text-align:right">${I.created?fmtDT(I.created.replace(" ","T").slice(0,16)):"–"}</td></tr>`:"";
   document.getElementById("sources").innerHTML=
-    `<table><tr><th>מודל</th><th>ריצה</th><th>עודכן (שעון ישראל)</th></tr>${ok.map(m=>row(m,true)).join("")}${bad.map(m=>row(m,false)).join("")}</table>
+    `<table><tr><th>מודל</th><th>ריצה</th><th>עודכן (שעון ישראל)</th></tr>${imsRow}${ok.map(m=>row(m,true)).join("")}${bad.map(m=>row(m,false)).join("")}</table>
+     ${I&&I.description?`<div class="imsbox" style="margin-top:12px">🇮🇱 <b>התחזית המילולית של השמ"ט:</b><br>${I.description}</div>`:""}
+     ${I?`<div style="margin-top:8px"><a href="${I.page_url}" style="color:var(--acc)">תחזית ירושלים באתר השמ"ט</a> · <a href="${I.ai_page_url}" style="color:var(--acc)">מודל ה-AI של השמ"ט (מפות)</a></div>`:""}
      <div style="margin-top:8px">סה"כ ${L.models_ok.ensemble_members_total} ריצות אנסמבל בשקלול · "ריצה" = שעת האתחול של המודל (UTC) · ⚠️ = ריצה ישנה מ-24 שעות</div>`;
 }
 

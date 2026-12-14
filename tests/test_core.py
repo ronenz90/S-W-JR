@@ -55,3 +55,19 @@ def test_alert_hysteresis():
     assert k == "down"
     k, ch, s = alerts.decide([_day("2026-12-06", 0), _day("2026-12-07", 1)], s)
     assert k == "clear"
+
+
+def test_ims_parsing():
+    from snow_alert.fetch import parse_ims_forecast, parse_ims_warnings
+    raw = {"data": {
+        "2026-12-16": {"daily": {"weather_code": "1140", "minimum_temperature": "2", "maximum_temperature": "6"},
+                       "hourly": {"03:00": {"weather_code": "1070", "rain_chance": "80", "created": "2026-12-14 10:00:00"},
+                                  "06:00": {"weather_code": "1060", "rain_chance": "90", "created": "2026-12-14 10:00:00"}},
+                       "country": {"description": "גשם ושלג בהרים"}},
+        "2026-12-17": {"daily": {"weather_code": "1250"}, "hourly": {}}}}
+    days, desc = parse_ims_forecast(raw)
+    assert days["2026-12-16"]["snow_code"] == 1060 and days["2026-12-16"]["min"] == 2
+    assert days["2026-12-17"]["snow_code"] is None and desc == "גשם ושלג בהרים"
+    w = parse_ims_warnings({"data": {"full_warnings_data": {"2026-12-16": {"r-118": {"5": {
+        "alert_id": 5, "full_he": "שלג בהרים", "text": "צפוי שלג בירושלים"}}}}}}, "118")
+    assert w and w[0]["snow"]

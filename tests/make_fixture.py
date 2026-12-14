@@ -55,5 +55,15 @@ now = int(time.time())
 runs = {n: {"init": now - 3600 * (6 + i), "available": now - 3600 * (2 + i)}
         for i, n in enumerate([v[0] for v in list(config.DETERMINISTIC_MODELS.values()) + list(config.ENSEMBLE_MODELS.values())])}
 runs["JMA (יפני)"] = {"init": now - 3600 * 30, "available": now - 3600 * 26}
-out.write_text(json.dumps({"det": det, "ens": ens, "runs": runs, "failed": {}}))
+ims = {"days": {
+    "2026-12-06": {"code": 1250, "min": 9, "max": 15, "snow_code": None, "snow_slots": 0, "rain_chance": 0, "created": "2026-12-06 08:00:00"},
+    "2026-12-07": {"code": 1220, "min": 8, "max": 13, "snow_code": None, "snow_slots": 0, "rain_chance": 10, "created": "2026-12-06 08:00:00"},
+    "2026-12-08": {"code": 1140, "min": 3, "max": 7, "snow_code": 1080, "snow_slots": 2, "rain_chance": 90, "created": "2026-12-06 08:00:00"},
+    "2026-12-09": {"code": 1060, "min": 0, "max": 3, "snow_code": 1060, "snow_slots": 6, "rain_chance": 90, "created": "2026-12-06 08:00:00"}},
+  "description": "צפוי גשם, ובהרים הגבוהים שלג. עלייה ניכרת בטמפרטורות לקראת סוף השבוע.",
+  "warnings": [{"id": "77", "severity": 2, "type": 3, "title": "שלג בהרים הגבוהים",
+                "text": "ביום רביעי צפוי שלג בהרי ירושלים מעל 700 מ'. נדרשת זהירות בנסיעה.",
+                "from": "2026-12-09 00:00", "to": "2026-12-09 23:00", "snow": True}],
+  "error": None}
+out.write_text(json.dumps({"det": det, "ens": ens, "runs": runs, "ims": ims, "failed": {}}))
 print("wrote", out)
