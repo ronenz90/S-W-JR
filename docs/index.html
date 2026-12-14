@@ -34,9 +34,17 @@
   .col .lb{font-size:10.5px;color:var(--mut);line-height:1.2;min-height:26px}
   .col .im{font-size:15px;min-height:20px;border-top:1px dashed var(--line);padding-top:6px;width:80%}
   .col .imt{font-size:9.5px;color:var(--mut);display:block}
-  .warn{background:#3a1d1d;border:1px solid #a8433b;border-radius:14px;padding:12px 14px;margin:16px 0 0;font-size:13.5px;line-height:1.6}
-  .warn.snow{background:#123049;border-color:#7cc6fe}
-  .warn b{display:block;font-size:15px;margin-bottom:2px}
+  .warnbox{background:#2a1c1c;border:1px solid #7a3b35;border-radius:14px;margin:16px 0 0;font-size:13px;line-height:1.6}
+  .warnbox.snow{background:#123049;border-color:#7cc6fe}
+  .warnbox summary{list-style:none;cursor:pointer;padding:11px 14px;font-weight:600;display:flex;align-items:center;gap:8px}
+  .warnbox summary::-webkit-details-marker{display:none}
+  .warnbox .cnt{background:#7a3b35;color:#fff;border-radius:99px;padding:0 8px;font-size:12px;font-weight:400}
+  .warnbox .cnt.snow{background:#3a86ff}
+  .warnbox .arr{margin-inline-start:auto;transition:.2s;color:var(--mut)}
+  .warnbox[open] .arr{transform:rotate(180deg)}
+  .witem{padding:10px 14px;border-top:1px solid #ffffff18}
+  .witem b{display:block;font-weight:600}
+  .wt{color:#d5dde6;margin-top:3px}
   .imsbox{background:#0f2236;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0 6px;font-size:13px;line-height:1.6}
   .imsbox b{font-size:15px}
   #detail{padding:14px 16px 16px;border-top:1px solid var(--line)}
@@ -171,8 +179,15 @@ function render(L,H){
   const best=L.days.reduce((bi,d,i)=>d.probability>L.days[bi].probability?i:bi,0);
   select(best);
   const W=(L.ims&&L.ims.warnings)||[];
-  document.getElementById("warnings").innerHTML=W.map(w=>`<div class="warn${w.snow?" snow":""}"><b>${w.snow?"❄️":"⚠️"} אזהרת השירות המטאורולוגי${w.title?": "+w.title:""}</b>${w.text||""}
-    ${w.from?`<div class="sm" dir="ltr" style="text-align:right">${w.from} → ${w.to||""}</div>`:""}</div>`).join("");
+  const anySnow=W.some(w=>w.snow);
+  const clean=t=>(t||"").replace(/\s+/g," ").trim();
+  document.getElementById("warnings").innerHTML=!W.length?"":
+    `<details class="warnbox${anySnow?" snow":""}"${anySnow?" open":""}>
+      <summary>${anySnow?"❄️":"⚠️"} אזהרות השמ"ט לאזור ירושלים <span class="cnt">${W.length}</span>${anySnow?' <span class="cnt snow">שלג</span>':""}<span class="arr">▾</span></summary>
+      ${W.map(w=>{const t=clean(w.title), x=clean(w.text); const body=(x&&!t.includes(x))?`<div class="wt">${x}</div>`:"";
+        return `<div class="witem${w.snow?" snow":""}"><b>${w.snow?"❄️ ":""}${t||x}</b>${body}
+          ${w.from?`<div class="sm" dir="ltr" style="text-align:right">${(w.from||"").slice(5,16)} → ${(w.to||"").slice(5,16)}</div>`:""}</div>`;}).join("")}
+    </details>`;
   sources(L);
   if(hasChart()){trend(H,L); phys(L);}
 }

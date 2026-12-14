@@ -206,11 +206,22 @@ def parse_ims_warnings(raw, region_id):
                 continue
             seen.add(key)
             text = (a.get("text_full") or a.get("text") or a.get("full_he") or "").strip()
+            title = (a.get("full_he") or a.get("text") or "").strip()
+            # קהלי יעד: 18 = ציבור, 17 = תעופה, 36 = ספנות, 50 = חקלאות
+            g = a.get("groups") or []
+            g = list(g.values()) if isinstance(g, dict) else (g if isinstance(g, list) else [g])
+            gids = {str(x).replace("g-", "") for x in g}
+            if gids:
+                public = "18" in gids
+            else:
+                public = not any(k in text + title for k in ("רום טיסה", "מרום טיסה", "FL0", "FL1"))
+            if not public:
+                continue
             out.append({
                 "id": str(key),
                 "severity": a.get("severity_id"),
                 "type": a.get("warning_type_id"),
-                "title": (a.get("full_he") or a.get("text") or "").strip(),
+                "title": title,
                 "text": text,
                 "from": a.get("valid_from"),
                 "to": a.get("valid_to"),

@@ -71,3 +71,8 @@ def test_ims_parsing():
     w = parse_ims_warnings({"data": {"full_warnings_data": {"2026-12-16": {"r-118": {"5": {
         "alert_id": 5, "full_he": "שלג בהרים", "text": "צפוי שלג בירושלים"}}}}}}, "118")
     assert w and w[0]["snow"]
+    aviation = parse_ims_warnings({"data": {"full_warnings_data": {"d": {"r-118": {
+        "1": {"alert_id": 1, "full_he": "התקרחות", "text": "x", "groups": [17]},
+        "2": {"alert_id": 2, "full_he": "התקרחות מרום טיסה 070", "text": "y"},
+        "3": {"alert_id": 3, "full_he": "רוחות חזקות", "text": "z", "groups": ["18", "17"]}}}}}}, "118")
+    assert [x["id"] for x in aviation] == ["3"]
