@@ -79,6 +79,8 @@ def build_message(kind, days, changed, ims_warnings=None):
         ims = (d.get("ims") or {}).get("snow_label")
         if ims:
             extra += f" | שמ\"ט: {ims}"
+        if d.get("long_range"):
+            extra += " | טווח ארוך"
         lines.append(f"{mark}{day_name(d['date'], d['lead_days'])}: {d['probability']:.0f}% – {d['label']}"
                      f" ({d['agreement']}, {d['models_supporting']} מודלים){extra}")
     for w in ims_warnings or []:

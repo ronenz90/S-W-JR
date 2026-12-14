@@ -20,7 +20,12 @@
   .hero .lbl{color:var(--mut);font-size:13px}
   .week{background:var(--card);border:1px solid var(--line);border-radius:18px;margin:22px 0;overflow:hidden}
   .week h2{padding:14px 16px 4px;margin:0;font-size:15px;color:var(--mut);font-weight:400}
-  .strip{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--line)}
+  .strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(68px,1fr);overflow-x:auto;border-top:1px solid var(--line);scroll-snap-type:x proximity;scrollbar-width:thin}
+  .col{scroll-snap-align:start}
+  .col.lr{background:repeating-linear-gradient(135deg,transparent 0 10px,#ffffff06 10px 20px)}
+  .col.lr .pc,.col.lr .vt{opacity:.75}
+  .lrtag{font-size:9.5px;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:0 6px;margin-top:-2px}
+  .legend{font-size:11.5px;color:var(--mut);padding:8px 16px 0}
   .col{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 2px 14px;cursor:pointer;border-left:1px solid var(--line);text-align:center}
   .col:last-child{border-left:none}
   .col.sel{background:#1d3a58;box-shadow:inset 0 -3px 0 var(--acc)}
@@ -79,14 +84,14 @@
       <div class="sub" id="updated">טוען…</div>
     </div>
     <div class="hero">
-      <div class="lbl">הסיכוי הגבוה ב-5 הימים הקרובים</div>
+      <div class="lbl">הסיכוי הגבוה ב-10 הימים הקרובים</div>
       <div class="big" id="maxp">–</div>
       <div class="lbl" id="maxd"></div>
     </div>
   </header>
 
   <div id="warnings"></div>
-  <div class="week"><h2>תחזית ל-6 ימים · לחצו על יום לפירוט</h2><div class="strip" id="days"></div><div id="detail"></div></div>
+  <div class="week"><h2>תחזית ל-10 ימים · לחצו לפירוט · גללו ←</h2><div class="strip" id="days"></div><div class="legend">ימים מקווקווים = טווח ארוך (6+ ימים): פחות מודלים ואמינות נמוכה. אחוז שם הוא סימן מוקדם בלבד.</div><div id="detail"></div></div>
 
   <div class="grid2">
     <section>
@@ -160,12 +165,14 @@ function render(L,H){
   const cols=[];
   const select=(i)=>{cols.forEach((c,j)=>c.classList.toggle("sel",i===j)); const d=L.days[i];
     det.innerHTML=`<h3>${dayName(d.date,d.lead_days)} ${fmtDate(d.date)} · <span style="color:${d.color}">${Math.round(d.probability)}% ${d.label}</span>`+
-      `${d.snow_cm_estimate>0?` · ~${d.snow_cm_estimate} ס"מ`:""}</h3>`+detail(d);};
+      `${d.snow_cm_estimate>0?` · ~${d.snow_cm_estimate} ס"מ`:""}</h3>`+
+      (d.long_range?`<div class="sm" style="margin-bottom:6px">⏳ טווח ארוך – מבוסס על ${d.models_count??"–"} מודלים ואנסמבלים בלבד. כדאי לעקוב אחרי המגמה בגרף ולא אחרי המספר.</div>`:"")+detail(d);};
   L.days.forEach((d,i)=>{
     const lo=d.median_min_t2??d.min_t2, hi=d.median_max_t2??d.min_t2, pr=d.median_precip_mm??0;
-    const c=document.createElement("div"); c.className="col";
+    const c=document.createElement("div"); c.className="col"+(d.long_range?" lr":"");
     c.innerHTML=`
       <div class="dn">${shortName(d.date,d.lead_days)}</div><div class="dt">${fmtDate(d.date)}</div>
+      <div class="lrtag" style="${d.long_range?"":"visibility:hidden"}">טווח ארוך</div>
       <div class="ic">${icon(d)}</div>
       <div class="hi">${Math.round(hi)}°</div><div class="lo">${Math.round(lo)}°</div>
       <div class="vt"><i style="height:${Math.max(d.probability,3)}%;background:${d.color}"></i></div>
@@ -178,6 +185,8 @@ function render(L,H){
   });
   const best=L.days.reduce((bi,d,i)=>d.probability>L.days[bi].probability?i:bi,0);
   select(best);
+  if(cols[best]){const r=cols[best].getBoundingClientRect(), sr=box.getBoundingClientRect();
+    box.scrollBy({left:(r.left+r.width/2)-(sr.left+sr.width/2)});}
   const W=(L.ims&&L.ims.warnings)||[];
   const anySnow=W.some(w=>w.snow);
   const clean=t=>(t||"").replace(/\s+/g," ").trim();
@@ -231,10 +240,10 @@ function detail(d){
 
 function trend(H,L){
   const targets=L.days.map(d=>d.date);
-  const pal=["#7cc6fe","#f4a261","#e76f51","#90be6d","#c77dff","#ffd166"];
+  const pal=["#7cc6fe","#f4a261","#e76f51","#90be6d","#c77dff","#ffd166","#4cc9f0","#f72585","#b5e48c","#adb5bd"];
   const recent=H.slice(-56);
   const ds=targets.map((t,i)=>({label:dayName(t,L.days[i].lead_days)+" "+fmtDate(t),
-    data:recent.map(r=>r.p[t]??null),borderColor:pal[i%6],backgroundColor:pal[i%6],tension:.3,spanGaps:true,pointRadius:2}));
+    data:recent.map(r=>r.p[t]??null),borderColor:pal[i%10],backgroundColor:pal[i%10],tension:.3,spanGaps:true,pointRadius:2}));
   charts.t?.destroy();
   charts.t=new Chart(document.getElementById("trend"),{type:"line",
     data:{labels:recent.map(r=>r.t.slice(5,13).replace("T"," ")),datasets:ds},

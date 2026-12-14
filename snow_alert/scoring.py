@@ -151,6 +151,8 @@ def combine(det_raw, ens_raw, now_local: str, offset_m: int = 0):
         result.append({
             "date": day,
             "lead_days": lead,
+            "long_range": lead >= config.LONG_RANGE_FROM_DAY,
+            "models_count": len(det_pairs) + len(ens_pairs),
             "probability": pct,
             "p_deterministic": None if p_det is None else round(100 * p_det, 1),
             "p_ensemble": None if p_ens is None else round(100 * p_ens, 1),

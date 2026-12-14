@@ -43,6 +43,10 @@ det = {}
 for i, mid in enumerate(config.DETERMINISTIC_MODELS):
     det[mid] = {"model_id": mid, "times": TIMES,
                 "members": {0: series(bias_t=random.uniform(-0.8, 1.8), bias_p=random.uniform(0.3, 1.3))}}
+# מודלים קצרי טווח: ARPEGE ~4 ימים, UKMO/ICON ~7 ימים
+for mid, days_len in (("meteofrance_seamless", 4), ("ukmo_seamless", 7), ("icon_seamless", 7)):
+    for k, arr in det[mid]["members"][0].items():
+        det[mid]["members"][0][k] = arr[:24 * days_len] + [None] * (len(arr) - 24 * days_len)
 ens = {}
 for mid in config.ENSEMBLE_MODELS:
     ens[mid] = {"model_id": mid, "times": TIMES,
