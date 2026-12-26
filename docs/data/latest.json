@@ -1,6 +1,6 @@
 {
- "generated_at_utc": "2026-12-26T17:46Z",
- "generated_at_local": "2026-12-26T19:45",
+ "generated_at_utc": "2026-12-26T22:07Z",
+ "generated_at_local": "2026-12-27T00:06",
  "location": {
   "name": "ירושלים",
   "latitude": 31.778,
@@ -9,8 +9,8 @@
   "timezone": "Asia/Jerusalem"
  },
  "high_offset_m": 100,
- "max_probability": 0.0,
- "max_date": "2026-12-26",
+ "max_probability": 0.2,
+ "max_date": "2027-01-03",
  "models_ok": {
   "deterministic": [
    "ECMWF IFS HRES (אירופי)",
@@ -35,9 +35,9 @@
  "models_failed": {},
  "model_runs": {
   "ECMWF IFS HRES (אירופי)": {
-   "run": "06Z",
-   "init_local": "2026-12-26T08:00",
-   "available_local": "2026-12-26T14:05",
+   "run": "12Z",
+   "init_local": "2026-12-26T14:00",
+   "available_local": "2026-12-26T20:33",
    "stale": false
   },
   "ECMWF AIFS (AI)": {
@@ -47,9 +47,9 @@
    "stale": false
   },
   "UKMO (בריטי)": {
-   "run": "06Z",
-   "init_local": "2026-12-26T08:00",
-   "available_local": "2026-12-26T14:55",
+   "run": "12Z",
+   "init_local": "2026-12-26T14:00",
+   "available_local": "2026-12-26T21:13",
    "stale": false
   },
   "DWD ICON (גרמני)": {
@@ -61,7 +61,7 @@
   "NOAA GFS (אמריקאי)": {
    "run": "12Z",
    "init_local": "2026-12-26T14:00",
-   "available_local": "2026-12-26T19:23",
+   "available_local": "2026-12-26T20:30",
    "stale": false
   },
   "Météo-France ARPEGE": {
@@ -71,15 +71,15 @@
    "stale": false
   },
   "ECCC GEM (קנדי)": {
-   "run": "00Z",
-   "init_local": "2026-12-26T02:00",
-   "available_local": "2026-12-26T07:49",
+   "run": "12Z",
+   "init_local": "2026-12-26T14:00",
+   "available_local": "2026-12-26T19:50",
    "stale": false
   },
   "JMA (יפני)": {
-   "run": "06Z",
-   "init_local": "2026-12-26T08:00",
-   "available_local": "2026-12-26T17:32",
+   "run": "12Z",
+   "init_local": "2026-12-26T14:00",
+   "available_local": "2026-12-26T23:34",
    "stale": false
   },
   "ECMWF ENS · 51 חברים": {
@@ -89,15 +89,15 @@
    "stale": false
   },
   "ECMWF AIFS ENS": {
-   "run": "06Z",
-   "init_local": "2026-12-26T08:00",
-   "available_local": "2026-12-26T16:11",
+   "run": "12Z",
+   "init_local": "2026-12-26T14:00",
+   "available_local": "2026-12-26T22:56",
    "stale": false
   },
   "UKMO MOGREPS-G": {
-   "run": "06Z",
-   "init_local": "2026-12-26T08:00",
-   "available_local": "2026-12-26T17:19",
+   "run": "12Z",
+   "init_local": "2026-12-26T14:00",
+   "available_local": "2026-12-26T22:18",
    "stale": false
   },
   "DWD ICON-EPS": {
@@ -107,34 +107,34 @@
    "stale": false
   },
   "NOAA GEFS · 31 חברים": {
-   "run": "06Z",
-   "init_local": "2026-12-26T08:00",
-   "available_local": "2026-12-26T13:43",
+   "run": "12Z",
+   "init_local": "2026-12-26T14:00",
+   "available_local": "2026-12-26T19:45",
    "stale": false
   },
   "ECCC GEPS": {
-   "run": "00Z",
-   "init_local": "2026-12-26T02:00",
-   "available_local": "2026-12-26T08:31",
+   "run": "12Z",
+   "init_local": "2026-12-26T14:00",
+   "available_local": "2026-12-26T20:31",
    "stale": false
   }
  },
  "ims": {
-  "description": "הערב והלילה: מעונן חלקית",
+  "description": "מעונן חלקית עד מעונן, תחול ירידה קלה נוספת בטמפרטורות. לקראת בוקר של יום שני יחל לרדת גשם בצפון הארץ.",
   "warnings": [
    {
-    "id": "60325",
+    "id": "60326",
     "severity": "3",
     "type": "42",
-    "title": "עדכון: אזהרה צהובה על ערפילי הרים בהרי הצפון, בהרי המרכז ובהר הנגב ב-26/12 מ-18 עד 22",
-    "text": "עדכון: אזהרה צהובה על ערפילי הרים בהרי הצפון, בהרי המרכז ובהר הנגב ב-26/12 מ-18 עד 22",
-    "from": "2026-12-26 18:00:00",
-    "to": "2026-12-26 22:00:00",
+    "title": "עדכון: אזהרה צהובה על ערפילי הרים בהרי הצפון, בהרי המרכז ובהר הנגב מ-26/12 ב-22 עד 27/12 ב-02",
+    "text": "עדכון: אזהרה צהובה על ערפילי הרים בהרי הצפון, בהרי המרכז ובהר הנגב מ-26/12 ב-22 עד 27/12 ב-02",
+    "from": "2026-12-26 22:00:00",
+    "to": "2026-12-27 02:00:00",
     "snow": false
    }
   ],
   "error": null,
-  "created": "2026-12-25 20:03:50",
+  "created": "2026-12-26 20:02:30",
   "page_url": "https://ims.gov.il/he/city/1",
   "ai_page_url": "https://ims.gov.il/he/AIForecast"
  },
@@ -178,7 +178,7 @@
  ],
  "days": [
   {
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "lead_days": 0,
    "long_range": false,
    "models_count": 14,
@@ -192,190 +192,22 @@
    "color": "#9aa5b1",
    "agreement": "הסכמה – אין שלג",
    "models_supporting": "0/8",
-   "min_t2": 7.8,
-   "median_min_t2": 9.8,
-   "median_max_t2": 11.5,
-   "cloud_cover": 23.0,
-   "median_min_t850": 7.7,
+   "min_t2": 5.5,
+   "median_min_t2": 7.8,
+   "median_max_t2": 15.5,
+   "cloud_cover": 27.0,
+   "median_min_t850": 5.7,
    "median_precip_mm": 0.0,
    "snow_cm_estimate": 0.0,
    "deterministic": {
     "ECMWF IFS HRES (אירופי)": {
      "score": 0.0,
-     "min_t2": 8.4,
-     "max_t2": 10.7,
-     "cloud": 60.8,
-     "min_tw": 8.33,
+     "min_t2": 6.5,
+     "max_t2": 15.1,
+     "cloud": 54.64,
+     "min_tw": 6.28,
      "min_t850": null,
-     "precip": 0.0,
-     "snow_cm": 0,
-     "cold850": false
-    },
-    "ECMWF AIFS (AI)": {
-     "score": 0.0,
-     "min_t2": 9.5,
-     "max_t2": 11.6,
-     "cloud": 29.2,
-     "min_tw": 8.53,
-     "min_t850": 8.9,
-     "precip": 0.1,
-     "snow_cm": 0,
-     "cold850": false
-    },
-    "UKMO (בריטי)": {
-     "score": 0.0,
-     "min_t2": 10.2,
-     "max_t2": 11.8,
-     "cloud": 17.2,
-     "min_tw": 9.52,
-     "min_t850": 7.4,
-     "precip": 0.0,
-     "snow_cm": 0,
-     "cold850": false
-    },
-    "DWD ICON (גרמני)": {
-     "score": 0.0,
-     "min_t2": 10.6,
-     "max_t2": 12.2,
-     "cloud": 72.6,
-     "min_tw": 9.41,
-     "min_t850": 7.6,
-     "precip": 0.0,
-     "snow_cm": 0,
-     "cold850": false
-    },
-    "NOAA GFS (אמריקאי)": {
-     "score": 0.0,
-     "min_t2": 10.0,
-     "max_t2": 11.4,
-     "cloud": 0.0,
-     "min_tw": 8.92,
-     "min_t850": 7.5,
-     "precip": 0.0,
-     "snow_cm": 0,
-     "cold850": false
-    },
-    "Météo-France ARPEGE": {
-     "score": 0.0,
-     "min_t2": 10.8,
-     "max_t2": 12.1,
-     "cloud": 71.2,
-     "min_tw": 10.12,
-     "min_t850": 7.7,
-     "precip": 0.0,
-     "snow_cm": 0,
-     "cold850": false
-    },
-    "ECCC GEM (קנדי)": {
-     "score": 0.0,
-     "min_t2": 7.8,
-     "max_t2": 10.8,
-     "cloud": 0.0,
-     "min_tw": 7.04,
-     "min_t850": 8.3,
-     "precip": 0.0,
-     "snow_cm": 0,
-     "cold850": false
-    },
-    "JMA (יפני)": {
-     "score": 0.0,
-     "min_t2": 8.8,
-     "max_t2": 10.9,
-     "cloud": 11.8,
-     "min_tw": 8.23,
-     "min_t850": 8.3,
-     "precip": 0.0,
-     "snow_cm": 0,
-     "cold850": false
-    }
-   },
-   "ensembles": {
-    "ECMWF ENS · 51 חברים": {
-     "prob": 0.0,
-     "event_frac": 0.0,
-     "cold850_frac": 0.0,
-     "members": 51,
-     "snow_cm": 0
-    },
-    "ECMWF AIFS ENS": {
-     "prob": 0.0,
-     "event_frac": 0.0,
-     "cold850_frac": 0.0,
-     "members": 51,
-     "snow_cm": 0
-    },
-    "UKMO MOGREPS-G": {
-     "prob": 0.0,
-     "event_frac": 0.0,
-     "cold850_frac": 0.0,
-     "members": 18,
-     "snow_cm": 0
-    },
-    "DWD ICON-EPS": {
-     "prob": 0.0,
-     "event_frac": 0.0,
-     "cold850_frac": 0.0,
-     "members": 40,
-     "snow_cm": 0
-    },
-    "NOAA GEFS · 31 חברים": {
-     "prob": 0.0,
-     "event_frac": 0.0,
-     "cold850_frac": 0.0,
-     "members": 31,
-     "snow_cm": 0
-    },
-    "ECCC GEPS": {
-     "prob": 0.0,
-     "event_frac": 0.0,
-     "cold850_frac": 0.0,
-     "members": 21,
-     "snow_cm": 0
-    }
-   },
-   "probability_high_neighborhoods": 0.0,
-   "ims": {
-    "code": 1230,
-    "min": 10,
-    "max": 16,
-    "snow_code": null,
-    "snow_slots": 0,
-    "rain_chance": 0,
-    "created": "2026-12-19 20:01:45",
-    "snow_label": null
-   }
-  },
-  {
-   "date": "2026-12-27",
-   "lead_days": 1,
-   "long_range": false,
-   "models_count": 14,
-   "probability": 0.0,
-   "p_deterministic": 0.0,
-   "p_ensemble": 0.0,
-   "cold_air_850_probability": 0.0,
-   "level_index": 0,
-   "level": "none",
-   "label": "אין סיכוי ממשי",
-   "color": "#9aa5b1",
-   "agreement": "הסכמה – אין שלג",
-   "models_supporting": "0/8",
-   "min_t2": 6.1,
-   "median_min_t2": 7.8,
-   "median_max_t2": 15.6,
-   "cloud_cover": 26.0,
-   "median_min_t850": 5.6,
-   "median_precip_mm": 0.1,
-   "snow_cm_estimate": 0.0,
-   "deterministic": {
-    "ECMWF IFS HRES (אירופי)": {
-     "score": 0.0,
-     "min_t2": 6.6,
-     "max_t2": 15.3,
-     "cloud": 45.82,
-     "min_tw": 6.19,
-     "min_t850": null,
-     "precip": 0.4,
+     "precip": 0.5,
      "snow_cm": 0,
      "cold850": false
     },
@@ -392,22 +224,22 @@
     },
     "UKMO (בריטי)": {
      "score": 0.0,
-     "min_t2": 7.0,
-     "max_t2": 15.1,
-     "cloud": 20.09,
-     "min_tw": 6.63,
-     "min_t850": 5.6,
+     "min_t2": 6.9,
+     "max_t2": 15.0,
+     "cloud": 22.82,
+     "min_tw": 6.4,
+     "min_t850": 5.7,
      "precip": 0.0,
      "snow_cm": 0,
      "cold850": false
     },
     "DWD ICON (גרמני)": {
      "score": 0.0,
-     "min_t2": 9.2,
-     "max_t2": 15.8,
-     "cloud": 59.18,
-     "min_tw": 5.76,
-     "min_t850": 5.4,
+     "min_t2": 8.8,
+     "max_t2": 15.7,
+     "cloud": 56.0,
+     "min_tw": 6.13,
+     "min_t850": 5.2,
      "precip": 0.0,
      "snow_cm": 0,
      "cold850": false
@@ -418,7 +250,7 @@
      "max_t2": 15.3,
      "cloud": 31.45,
      "min_tw": 5.85,
-     "min_t850": 5.3,
+     "min_t850": 5.2,
      "precip": 0.2,
      "snow_cm": 0,
      "cold850": false
@@ -436,11 +268,11 @@
     },
     "ECCC GEM (קנדי)": {
      "score": 0.0,
-     "min_t2": 6.1,
-     "max_t2": 16.0,
+     "min_t2": 5.5,
+     "max_t2": 15.9,
      "cloud": 0.0,
-     "min_tw": 5.35,
-     "min_t850": 6.3,
+     "min_tw": 4.4,
+     "min_t850": 6.4,
      "precip": 0.0,
      "snow_cm": 0,
      "cold850": false
@@ -448,11 +280,11 @@
     "JMA (יפני)": {
      "score": 0.0,
      "min_t2": 7.4,
-     "max_t2": 14.3,
-     "cloud": 14.55,
-     "min_tw": 5.93,
-     "min_t850": 4.8,
-     "precip": 0.12,
+     "max_t2": 13.9,
+     "cloud": 21.82,
+     "min_tw": 5.56,
+     "min_t850": 4.7,
+     "precip": 0.0,
      "snow_cm": 0,
      "cold850": false
     }
@@ -515,7 +347,7 @@
   },
   {
    "date": "2026-12-28",
-   "lead_days": 2,
+   "lead_days": 1,
    "long_range": false,
    "models_count": 14,
    "probability": 0.0,
@@ -530,20 +362,20 @@
    "models_supporting": "0/8",
    "min_t2": 6.6,
    "median_min_t2": 7.2,
-   "median_max_t2": 11.0,
-   "cloud_cover": 64.0,
+   "median_max_t2": 10.9,
+   "cloud_cover": 66.0,
    "median_min_t850": 3.4,
-   "median_precip_mm": 3.9,
+   "median_precip_mm": 3.4,
    "snow_cm_estimate": 0.0,
    "deterministic": {
     "ECMWF IFS HRES (אירופי)": {
      "score": 0.0,
-     "min_t2": 7.1,
-     "max_t2": 11.5,
-     "cloud": 83.55,
-     "min_tw": 4.52,
+     "min_t2": 7.0,
+     "max_t2": 10.9,
+     "cloud": 84.45,
+     "min_tw": 4.43,
      "min_t850": null,
-     "precip": 6.5,
+     "precip": 5.3,
      "snow_cm": 0,
      "cold850": false
     },
@@ -560,22 +392,22 @@
     },
     "UKMO (בריטי)": {
      "score": 0.0,
-     "min_t2": 7.0,
-     "max_t2": 11.1,
-     "cloud": 45.36,
-     "min_tw": 3.91,
+     "min_t2": 6.9,
+     "max_t2": 10.5,
+     "cloud": 67.36,
+     "min_tw": 4.35,
      "min_t850": 3.4,
-     "precip": 3.6,
+     "precip": 3.0,
      "snow_cm": 0,
      "cold850": false
     },
     "DWD ICON (גרמני)": {
      "score": 0.0,
-     "min_t2": 7.2,
-     "max_t2": 10.8,
-     "cloud": 62.18,
-     "min_tw": 4.27,
-     "min_t850": 3.1,
+     "min_t2": 7.3,
+     "max_t2": 10.7,
+     "cloud": 63.45,
+     "min_tw": 4.37,
+     "min_t850": 3.3,
      "precip": 0.0,
      "snow_cm": 0,
      "cold850": false
@@ -586,7 +418,7 @@
      "max_t2": 10.9,
      "cloud": 50.45,
      "min_tw": 4.29,
-     "min_t850": 3.6,
+     "min_t850": 3.5,
      "precip": 0.8,
      "snow_cm": 0,
      "cold850": false
@@ -605,22 +437,22 @@
     "ECCC GEM (קנדי)": {
      "score": 0.0,
      "min_t2": 6.6,
-     "max_t2": 10.0,
-     "cloud": 58.18,
-     "min_tw": 3.8,
-     "min_t850": 3.1,
-     "precip": 5.9,
+     "max_t2": 11.2,
+     "cloud": 49.09,
+     "min_tw": 3.93,
+     "min_t850": 3.0,
+     "precip": 3.8,
      "snow_cm": 0,
      "cold850": false
     },
     "JMA (יפני)": {
      "score": 0.0,
-     "min_t2": 7.6,
-     "max_t2": 10.5,
-     "cloud": 65.18,
-     "min_tw": 4.13,
-     "min_t850": 3.4,
-     "precip": 3.21,
+     "min_t2": 7.5,
+     "max_t2": 10.3,
+     "cloud": 71.09,
+     "min_tw": 3.79,
+     "min_t850": 3.3,
+     "precip": 2.13,
      "snow_cm": 0,
      "cold850": false
     }
@@ -673,7 +505,7 @@
    "ims": {
     "code": 1140,
     "min": 7,
-    "max": 11,
+    "max": 10,
     "snow_code": null,
     "snow_slots": 0,
     "rain_chance": 100,
@@ -683,7 +515,7 @@
   },
   {
    "date": "2026-12-29",
-   "lead_days": 3,
+   "lead_days": 2,
    "long_range": false,
    "models_count": 14,
    "probability": 0.0,
@@ -696,22 +528,22 @@
    "color": "#9aa5b1",
    "agreement": "הסכמה – אין שלג",
    "models_supporting": "0/8",
-   "min_t2": 5.5,
-   "median_min_t2": 7.8,
-   "median_max_t2": 10.5,
-   "cloud_cover": 88.0,
-   "median_min_t850": 3.7,
+   "min_t2": 5.9,
+   "median_min_t2": 7.7,
+   "median_max_t2": 10.2,
+   "cloud_cover": 85.0,
+   "median_min_t850": 3.6,
    "median_precip_mm": 8.0,
    "snow_cm_estimate": 0.0,
    "deterministic": {
     "ECMWF IFS HRES (אירופי)": {
      "score": 0.0,
-     "min_t2": 7.4,
-     "max_t2": 10.2,
-     "cloud": 98.45,
-     "min_tw": 7.22,
+     "min_t2": 7.3,
+     "max_t2": 9.1,
+     "cloud": 98.73,
+     "min_tw": 7.12,
      "min_t850": null,
-     "precip": 14.8,
+     "precip": 10.3,
      "snow_cm": 0,
      "cold850": false
     },
@@ -728,23 +560,23 @@
     },
     "UKMO (בריטי)": {
      "score": 0.0,
-     "min_t2": 8.0,
-     "max_t2": 9.8,
-     "cloud": 89.91,
-     "min_tw": 7.43,
-     "min_t850": 4.3,
-     "precip": 5.4,
+     "min_t2": 7.7,
+     "max_t2": 9.4,
+     "cloud": 84.91,
+     "min_tw": 7.33,
+     "min_t850": 3.6,
+     "precip": 4.8,
      "snow_cm": 0,
      "cold850": false
     },
     "DWD ICON (גרמני)": {
      "score": 0.0,
-     "min_t2": 7.9,
-     "max_t2": 10.9,
-     "cloud": 73.73,
-     "min_tw": 6.95,
-     "min_t850": 3.7,
-     "precip": 0.6,
+     "min_t2": 7.6,
+     "max_t2": 11.3,
+     "cloud": 81.82,
+     "min_tw": 6.56,
+     "min_t850": 3.5,
+     "precip": 0.0,
      "snow_cm": 0,
      "cold850": false
     },
@@ -772,23 +604,23 @@
     },
     "ECCC GEM (קנדי)": {
      "score": 0.0,
-     "min_t2": 5.5,
-     "max_t2": 10.1,
-     "cloud": 71.91,
-     "min_tw": 5.13,
+     "min_t2": 5.9,
+     "max_t2": 9.5,
+     "cloud": 60.36,
+     "min_tw": 5.53,
      "min_t850": 3.6,
-     "precip": 9.9,
+     "precip": 10.7,
      "snow_cm": 0,
      "cold850": false
     },
     "JMA (יפני)": {
      "score": 0.0,
      "min_t2": 7.0,
-     "max_t2": 10.8,
-     "cloud": 92.18,
-     "min_tw": 5.29,
-     "min_t850": 2.9,
-     "precip": 9.96,
+     "max_t2": 10.4,
+     "cloud": 88.82,
+     "min_tw": 5.51,
+     "min_t850": 2.7,
+     "precip": 18.09,
      "snow_cm": 0,
      "cold850": false
     }
@@ -840,8 +672,8 @@
    "probability_high_neighborhoods": 0.0,
    "ims": {
     "code": 1560,
-    "min": 9,
-    "max": 9,
+    "min": 8,
+    "max": 10,
     "snow_code": null,
     "snow_slots": 0,
     "rain_chance": 85,
@@ -851,7 +683,7 @@
   },
   {
    "date": "2026-12-30",
-   "lead_days": 4,
+   "lead_days": 3,
    "long_range": false,
    "models_count": 14,
    "probability": 0.0,
@@ -864,22 +696,22 @@
    "color": "#9aa5b1",
    "agreement": "הסכמה – אין שלג",
    "models_supporting": "0/8",
-   "min_t2": 5.3,
-   "median_min_t2": 7.0,
-   "median_max_t2": 11.9,
-   "cloud_cover": 70.0,
-   "median_min_t850": 4.1,
-   "median_precip_mm": 2.7,
+   "min_t2": 6.0,
+   "median_min_t2": 6.8,
+   "median_max_t2": 12.0,
+   "cloud_cover": 76.0,
+   "median_min_t850": 4.5,
+   "median_precip_mm": 3.0,
    "snow_cm_estimate": 0.0,
    "deterministic": {
     "ECMWF IFS HRES (אירופי)": {
      "score": 0.0,
-     "min_t2": 5.9,
-     "max_t2": 11.5,
-     "cloud": 46.73,
-     "min_tw": 4.25,
+     "min_t2": 6.5,
+     "max_t2": 11.6,
+     "cloud": 51.27,
+     "min_tw": 6.03,
      "min_t850": null,
-     "precip": 6.8,
+     "precip": 5.0,
      "snow_cm": 0,
      "cold850": false
     },
@@ -897,21 +729,21 @@
     "UKMO (בריטי)": {
      "score": 0.0,
      "min_t2": 7.5,
-     "max_t2": 10.2,
-     "cloud": 78.27,
-     "min_tw": 6.55,
-     "min_t850": 4.5,
-     "precip": 3.6,
+     "max_t2": 11.2,
+     "cloud": 87.45,
+     "min_tw": 7.13,
+     "min_t850": 4.7,
+     "precip": 1.8,
      "snow_cm": 0,
      "cold850": false
     },
     "DWD ICON (גרמני)": {
      "score": 0.0,
-     "min_t2": 7.0,
+     "min_t2": 6.7,
      "max_t2": 12.9,
-     "cloud": 73.91,
-     "min_tw": 6.06,
-     "min_t850": 4.2,
+     "cloud": 74.36,
+     "min_tw": 5.48,
+     "min_t850": 4.5,
      "precip": 0.0,
      "snow_cm": 0,
      "cold850": false
@@ -922,7 +754,7 @@
      "max_t2": 12.5,
      "cloud": 81.73,
      "min_tw": 5.91,
-     "min_t850": 4.1,
+     "min_t850": 4.5,
      "precip": 0.6,
      "snow_cm": 0,
      "cold850": false
@@ -940,23 +772,23 @@
     },
     "ECCC GEM (קנדי)": {
      "score": 0.0,
-     "min_t2": 5.3,
-     "max_t2": 10.2,
-     "cloud": 51.82,
-     "min_tw": 5.02,
-     "min_t850": 3.9,
-     "precip": 1.8,
+     "min_t2": 6.0,
+     "max_t2": 9.3,
+     "cloud": 84.09,
+     "min_tw": 5.63,
+     "min_t850": 3.5,
+     "precip": 4.2,
      "snow_cm": 0,
      "cold850": false
     },
     "JMA (יפני)": {
      "score": 0.0,
-     "min_t2": 7.1,
-     "max_t2": 9.1,
-     "cloud": 87.45,
-     "min_tw": 3.28,
-     "min_t850": 3.1,
-     "precip": 3.72,
+     "min_t2": 6.8,
+     "max_t2": 8.7,
+     "cloud": 77.64,
+     "min_tw": 4.37,
+     "min_t850": 3.0,
+     "precip": 11.04,
      "snow_cm": 0,
      "cold850": false
     }
@@ -998,7 +830,7 @@
      "snow_cm": 0
     },
     "ECCC GEPS": {
-     "prob": 0.0,
+     "prob": 0.001,
      "event_frac": 0.0,
      "cold850_frac": 0.0,
      "members": 21,
@@ -1008,7 +840,7 @@
    "probability_high_neighborhoods": 0.0,
    "ims": {
     "code": 1560,
-    "min": 9,
+    "min": 8,
     "max": 12,
     "snow_code": null,
     "snow_slots": 0,
@@ -1019,7 +851,7 @@
   },
   {
    "date": "2026-12-31",
-   "lead_days": 5,
+   "lead_days": 4,
    "long_range": false,
    "models_count": 13,
    "probability": 0.0,
@@ -1032,20 +864,20 @@
    "color": "#9aa5b1",
    "agreement": "הסכמה – אין שלג",
    "models_supporting": "0/7",
-   "min_t2": 3.7,
-   "median_min_t2": 6.3,
-   "median_max_t2": 11.8,
-   "cloud_cover": 25.0,
-   "median_min_t850": 3.8,
+   "min_t2": 3.2,
+   "median_min_t2": 6.1,
+   "median_max_t2": 12.4,
+   "cloud_cover": 36.0,
+   "median_min_t850": 4.0,
    "median_precip_mm": 0.0,
    "snow_cm_estimate": 0,
    "deterministic": {
     "ECMWF IFS HRES (אירופי)": {
      "score": 0.0,
-     "min_t2": 4.3,
-     "max_t2": 11.6,
-     "cloud": 18.55,
-     "min_tw": 3.05,
+     "min_t2": 4.2,
+     "max_t2": 12.1,
+     "cloud": 38.55,
+     "min_tw": 3.65,
      "min_t850": null,
      "precip": 0.0,
      "snow_cm": 0,
@@ -1065,21 +897,21 @@
     "UKMO (בריטי)": {
      "score": 0.0,
      "min_t2": 4.8,
-     "max_t2": 11.8,
-     "cloud": 24.91,
-     "min_tw": 4.24,
-     "min_t850": 3.7,
+     "max_t2": 12.4,
+     "cloud": 35.73,
+     "min_tw": 4.61,
+     "min_t850": 4.1,
      "precip": 0.0,
      "snow_cm": 0,
      "cold850": false
     },
     "DWD ICON (גרמני)": {
      "score": 0.0,
-     "min_t2": 6.8,
-     "max_t2": 13.7,
-     "cloud": 33.36,
-     "min_tw": 4.59,
-     "min_t850": 4.9,
+     "min_t2": 6.1,
+     "max_t2": 13.2,
+     "cloud": 52.91,
+     "min_tw": 4.63,
+     "min_t850": 4.6,
      "precip": 0.0,
      "snow_cm": 0,
      "cold850": false
@@ -1090,18 +922,18 @@
      "max_t2": 13.2,
      "cloud": 2.09,
      "min_tw": 5.88,
-     "min_t850": 5.2,
+     "min_t850": 4.8,
      "precip": 0.0,
      "snow_cm": 0,
      "cold850": false
     },
     "ECCC GEM (קנדי)": {
      "score": 0.0,
-     "min_t2": 3.7,
-     "max_t2": 11.0,
-     "cloud": 8.45,
-     "min_tw": 3.24,
-     "min_t850": 3.5,
+     "min_t2": 3.2,
+     "max_t2": 10.2,
+     "cloud": 16.36,
+     "min_tw": 2.56,
+     "min_t850": 2.8,
      "precip": 0.0,
      "snow_cm": 0,
      "cold850": false
@@ -1110,10 +942,10 @@
      "score": 0.0,
      "min_t2": 6.3,
      "max_t2": 11.7,
-     "cloud": 31.18,
-     "min_tw": 4.11,
-     "min_t850": 1.8,
-     "precip": 0.27,
+     "cloud": 29.55,
+     "min_tw": 4.41,
+     "min_t850": 2.8,
+     "precip": 0.0,
      "snow_cm": 0,
      "cold850": false
     }
@@ -1131,7 +963,7 @@
      "event_frac": 0.0,
      "cold850_frac": 0.0,
      "members": 51,
-     "snow_cm": 0.0
+     "snow_cm": 0
     },
     "UKMO MOGREPS-G": {
      "prob": 0.0,
@@ -1165,7 +997,7 @@
    "probability_high_neighborhoods": 0.0,
    "ims": {
     "code": 1230,
-    "min": 8,
+    "min": 7,
     "max": 14,
     "snow_code": null,
     "snow_slots": 0,
@@ -1176,8 +1008,8 @@
   },
   {
    "date": "2027-01-01",
-   "lead_days": 6,
-   "long_range": true,
+   "lead_days": 5,
+   "long_range": false,
    "models_count": 13,
    "probability": 0.0,
    "p_deterministic": 0.0,
@@ -1189,20 +1021,20 @@
    "color": "#9aa5b1",
    "agreement": "הסכמה – אין שלג",
    "models_supporting": "0/7",
-   "min_t2": 2.5,
-   "median_min_t2": 5.6,
+   "min_t2": 2.2,
+   "median_min_t2": 5.0,
    "median_max_t2": 12.8,
    "cloud_cover": 0.0,
-   "median_min_t850": 5.2,
+   "median_min_t850": 5.6,
    "median_precip_mm": 0.0,
    "snow_cm_estimate": 0,
    "deterministic": {
     "ECMWF IFS HRES (אירופי)": {
      "score": 0.0,
-     "min_t2": 5.1,
-     "max_t2": 12.6,
+     "min_t2": 5.0,
+     "max_t2": 12.2,
      "cloud": 0.0,
-     "min_tw": 2.4,
+     "min_tw": 2.55,
      "min_t850": null,
      "precip": 0.0,
      "snow_cm": 0,
@@ -1221,11 +1053,11 @@
     },
     "UKMO (בריטי)": {
      "score": 0.0,
-     "min_t2": 5.8,
+     "min_t2": 3.7,
      "max_t2": 12.8,
-     "cloud": 0.0,
-     "min_tw": 4.53,
-     "min_t850": 5.2,
+     "cloud": 51.18,
+     "min_tw": 3.15,
+     "min_t850": 6.2,
      "precip": 0.0,
      "snow_cm": 0,
      "cold850": false
@@ -1247,30 +1079,30 @@
      "max_t2": 13.0,
      "cloud": 0.36,
      "min_tw": 5.27,
-     "min_t850": 6.4,
+     "min_t850": 6.3,
      "precip": 0.0,
      "snow_cm": 0,
      "cold850": false
     },
     "ECCC GEM (קנדי)": {
      "score": 0.0,
-     "min_t2": 2.5,
-     "max_t2": 11.5,
+     "min_t2": 2.2,
+     "max_t2": 10.2,
      "cloud": 0.0,
-     "min_tw": 1.7,
-     "min_t850": 4.7,
+     "min_tw": 1.17,
+     "min_t850": 5.9,
      "precip": 0.0,
      "snow_cm": 0,
      "cold850": false
     },
     "JMA (יפני)": {
      "score": 0.0,
-     "min_t2": 4.9,
-     "max_t2": 12.3,
+     "min_t2": 4.3,
+     "max_t2": 12.2,
      "cloud": 0.0,
-     "min_tw": 2.8,
-     "min_t850": 3.4,
-     "precip": -0.12,
+     "min_tw": 2.71,
+     "min_t850": 3.7,
+     "precip": 0.0,
      "snow_cm": 0,
      "cold850": false
     }
@@ -1281,7 +1113,7 @@
      "event_frac": 0.0,
      "cold850_frac": 0.0,
      "members": 51,
-     "snow_cm": 0
+     "snow_cm": 0.0
     },
     "ECMWF AIFS ENS": {
      "prob": 0.0,
@@ -1321,9 +1153,9 @@
    },
    "probability_high_neighborhoods": 0.0,
    "ims": {
-    "code": 1220,
-    "min": 7,
-    "max": 15,
+    "code": 1250,
+    "min": 6,
+    "max": 14,
     "snow_code": null,
     "snow_slots": 0,
     "rain_chance": null,
@@ -1333,12 +1165,12 @@
   },
   {
    "date": "2027-01-02",
-   "lead_days": 7,
+   "lead_days": 6,
    "long_range": true,
    "models_count": 13,
-   "probability": 0.0,
+   "probability": 0.1,
    "p_deterministic": 0.0,
-   "p_ensemble": 0.0,
+   "p_ensemble": 0.1,
    "cold_air_850_probability": 0.0,
    "level_index": 0,
    "level": "none",
@@ -1346,23 +1178,23 @@
    "color": "#9aa5b1",
    "agreement": "הסכמה – אין שלג",
    "models_supporting": "0/7",
-   "min_t2": 3.6,
-   "median_min_t2": 6.2,
-   "median_max_t2": 13.6,
-   "cloud_cover": 22.0,
-   "median_min_t850": 8.1,
+   "min_t2": 2.4,
+   "median_min_t2": 6.4,
+   "median_max_t2": 14.0,
+   "cloud_cover": 20.0,
+   "median_min_t850": 8.6,
    "median_precip_mm": 0.0,
    "snow_cm_estimate": 0,
    "deterministic": {
     "ECMWF IFS HRES (אירופי)": {
      "score": 0.0,
-     "min_t2": 6.2,
-     "max_t2": 11.7,
+     "min_t2": 5.1,
+     "max_t2": 11.5,
      "cloud": 0.0,
-     "min_tw": 3.09,
+     "min_tw": 0.07,
      "min_t850": null,
      "precip": 0.0,
-     "snow_cm": 0,
+     "snow_cm": 0.0,
      "cold850": false
     },
     "ECMWF AIFS (AI)": {
@@ -1378,11 +1210,11 @@
     },
     "UKMO (בריטי)": {
      "score": 0.0,
-     "min_t2": 7.9,
-     "max_t2": 8.6,
-     "cloud": 45.0,
-     "min_tw": 4.39,
-     "min_t850": 8.1,
+     "min_t2": 8.2,
+     "max_t2": 14.0,
+     "cloud": 63.62,
+     "min_tw": 5.11,
+     "min_t850": 8.9,
      "precip": 0.0,
      "snow_cm": 0,
      "cold850": false
@@ -1404,41 +1236,41 @@
      "max_t2": 14.1,
      "cloud": 76.18,
      "min_tw": 3.63,
-     "min_t850": 7.8,
+     "min_t850": 10.3,
      "precip": 0.0,
      "snow_cm": 0,
      "cold850": false
     },
     "ECCC GEM (קנדי)": {
      "score": 0.0,
-     "min_t2": 3.6,
+     "min_t2": 2.4,
      "max_t2": 11.2,
      "cloud": 0.0,
-     "min_tw": -0.12,
-     "min_t850": 8.7,
+     "min_tw": 1.06,
+     "min_t850": 8.8,
      "precip": 0.0,
-     "snow_cm": 0.0,
+     "snow_cm": 0,
      "cold850": false
     },
     "JMA (יפני)": {
      "score": 0.0,
-     "min_t2": 5.9,
-     "max_t2": 13.6,
-     "cloud": 22.0,
-     "min_tw": 1.88,
-     "min_t850": 6.8,
-     "precip": 0.0,
+     "min_t2": 6.4,
+     "max_t2": 13.0,
+     "cloud": 0.0,
+     "min_tw": 1.05,
+     "min_t850": 6.4,
+     "precip": -0.12,
      "snow_cm": 0,
      "cold850": false
     }
    },
    "ensembles": {
     "ECMWF ENS · 51 חברים": {
-     "prob": 0.0,
+     "prob": 0.003,
      "event_frac": 0.0,
      "cold850_frac": 0.0,
      "members": 51,
-     "snow_cm": 0.0
+     "snow_cm": 0.007
     },
     "ECMWF AIFS ENS": {
      "prob": 0.0,
@@ -1476,16 +1308,26 @@
      "snow_cm": 0.0
     }
    },
-   "probability_high_neighborhoods": 0.0
+   "probability_high_neighborhoods": 0.1,
+   "ims": {
+    "code": 1220,
+    "min": 8,
+    "max": 14,
+    "snow_code": null,
+    "snow_slots": 0,
+    "rain_chance": null,
+    "created": "2026-12-26 20:02:30",
+    "snow_label": null
+   }
   },
   {
    "date": "2027-01-03",
-   "lead_days": 8,
+   "lead_days": 7,
    "long_range": true,
    "models_count": 12,
-   "probability": 0.0,
+   "probability": 0.2,
    "p_deterministic": 0.0,
-   "p_ensemble": 0.0,
+   "p_ensemble": 0.2,
    "cold_air_850_probability": 0.0,
    "level_index": 0,
    "level": "none",
@@ -1493,23 +1335,23 @@
    "color": "#9aa5b1",
    "agreement": "הסכמה – אין שלג",
    "models_supporting": "0/6",
-   "min_t2": 1.7,
-   "median_min_t2": 7.0,
-   "median_max_t2": 13.7,
-   "cloud_cover": 28.0,
+   "min_t2": 2.4,
+   "median_min_t2": 6.6,
+   "median_max_t2": 12.2,
+   "cloud_cover": 33.0,
    "median_min_t850": 9.1,
    "median_precip_mm": 0.0,
    "snow_cm_estimate": 0.0,
    "deterministic": {
     "ECMWF IFS HRES (אירופי)": {
      "score": 0.0,
-     "min_t2": 5.9,
-     "max_t2": 12.8,
-     "cloud": 1.18,
-     "min_tw": 3.24,
+     "min_t2": 4.0,
+     "max_t2": 11.5,
+     "cloud": 13.73,
+     "min_tw": -0.3,
      "min_t850": null,
      "precip": 0.0,
-     "snow_cm": 0,
+     "snow_cm": 0.0,
      "cold850": false
     },
     "ECMWF AIFS (AI)": {
@@ -1540,41 +1382,41 @@
      "max_t2": 15.8,
      "cloud": 97.45,
      "min_tw": 4.15,
-     "min_t850": 4.7,
+     "min_t850": 11.6,
      "precip": 0.0,
      "snow_cm": 0,
      "cold850": false
     },
     "ECCC GEM (קנדי)": {
      "score": 0.0,
-     "min_t2": 1.7,
-     "max_t2": 11.2,
-     "cloud": 15.36,
-     "min_tw": -1.8,
-     "min_t850": 9.7,
+     "min_t2": 2.4,
+     "max_t2": 11.9,
+     "cloud": 13.82,
+     "min_tw": -0.19,
+     "min_t850": 10.4,
      "precip": 0.0,
      "snow_cm": 0.0,
      "cold850": false
     },
     "JMA (יפני)": {
      "score": 0.0,
-     "min_t2": 7.2,
-     "max_t2": 15.0,
-     "cloud": 41.55,
-     "min_tw": 1.99,
-     "min_t850": 9.3,
+     "min_t2": 6.5,
+     "max_t2": 12.5,
+     "cloud": 52.09,
+     "min_tw": 0.33,
+     "min_t850": 8.0,
      "precip": 0.0,
-     "snow_cm": 0,
+     "snow_cm": 0.0,
      "cold850": false
     }
    },
    "ensembles": {
     "ECMWF ENS · 51 חברים": {
-     "prob": 0.0,
+     "prob": 0.009,
      "event_frac": 0.0,
      "cold850_frac": 0.0,
      "members": 51,
-     "snow_cm": 0.0
+     "snow_cm": 0.049
     },
     "ECMWF AIFS ENS": {
      "prob": 0.0,
@@ -1612,16 +1454,16 @@
      "snow_cm": 0.0
     }
    },
-   "probability_high_neighborhoods": 0.0
+   "probability_high_neighborhoods": 0.2
   },
   {
    "date": "2027-01-04",
-   "lead_days": 9,
+   "lead_days": 8,
    "long_range": true,
    "models_count": 10,
-   "probability": 0.0,
+   "probability": 0.1,
    "p_deterministic": 0.0,
-   "p_ensemble": 0.0,
+   "p_ensemble": 0.2,
    "cold_air_850_probability": 0.0,
    "level_index": 0,
    "level": "none",
@@ -1629,20 +1471,20 @@
    "color": "#9aa5b1",
    "agreement": "הסכמה – אין שלג",
    "models_supporting": "0/5",
-   "min_t2": 3.8,
-   "median_min_t2": 7.0,
+   "min_t2": 4.0,
+   "median_min_t2": 6.3,
    "median_max_t2": 14.5,
-   "cloud_cover": 5.0,
-   "median_min_t850": 7.0,
+   "cloud_cover": 4.0,
+   "median_min_t850": 7.1,
    "median_precip_mm": 0.0,
    "snow_cm_estimate": 0,
    "deterministic": {
     "ECMWF IFS HRES (אירופי)": {
      "score": 0.0,
-     "min_t2": 7.0,
-     "max_t2": 13.5,
-     "cloud": 4.73,
-     "min_tw": 4.71,
+     "min_t2": 4.0,
+     "max_t2": 12.4,
+     "cloud": 23.82,
+     "min_tw": 2.33,
      "min_t850": null,
      "precip": 0.0,
      "snow_cm": 0,
@@ -1665,29 +1507,29 @@
      "max_t2": 16.6,
      "cloud": 0.0,
      "min_tw": 6.22,
-     "min_t850": 4.6,
+     "min_t850": 11.3,
      "precip": 0.9,
      "snow_cm": 0,
      "cold850": false
     },
     "ECCC GEM (קנדי)": {
      "score": 0.0,
-     "min_t2": 3.8,
-     "max_t2": 13.4,
-     "cloud": 14.09,
-     "min_tw": 0.1,
-     "min_t850": 7.7,
+     "min_t2": 5.1,
+     "max_t2": 12.5,
+     "cloud": 54.82,
+     "min_tw": 1.77,
+     "min_t850": 4.6,
      "precip": 0.0,
-     "snow_cm": 0.0,
+     "snow_cm": 0,
      "cold850": false
     },
     "JMA (יפני)": {
      "score": 0.0,
-     "min_t2": 6.6,
-     "max_t2": 15.1,
-     "cloud": 23.18,
-     "min_tw": 2.18,
-     "min_t850": 6.2,
+     "min_t2": 6.3,
+     "max_t2": 14.7,
+     "cloud": 1.73,
+     "min_tw": 1.11,
+     "min_t850": 6.4,
      "precip": 0.0,
      "snow_cm": 0,
      "cold850": false
@@ -1695,7 +1537,125 @@
    },
    "ensembles": {
     "ECMWF ENS · 51 חברים": {
+     "prob": 0.003,
+     "event_frac": 0.0,
+     "cold850_frac": 0.0,
+     "members": 51,
+     "snow_cm": 0.0
+    },
+    "ECMWF AIFS ENS": {
      "prob": 0.0,
+     "event_frac": 0.0,
+     "cold850_frac": 0.0,
+     "members": 51,
+     "snow_cm": 0.0
+    },
+    "UKMO MOGREPS-G": {
+     "prob": 0.004,
+     "event_frac": 0.0,
+     "cold850_frac": 0.0,
+     "members": 18,
+     "snow_cm": 0.004
+    },
+    "NOAA GEFS · 31 חברים": {
+     "prob": 0.0,
+     "event_frac": 0.0,
+     "cold850_frac": 0.0,
+     "members": 31,
+     "snow_cm": 0
+    },
+    "ECCC GEPS": {
+     "prob": 0.0,
+     "event_frac": 0.0,
+     "cold850_frac": 0.0,
+     "members": 21,
+     "snow_cm": 0.0
+    }
+   },
+   "probability_high_neighborhoods": 0.2
+  },
+  {
+   "date": "2027-01-05",
+   "lead_days": 9,
+   "long_range": true,
+   "models_count": 10,
+   "probability": 0.0,
+   "p_deterministic": 0.0,
+   "p_ensemble": 0.0,
+   "cold_air_850_probability": 0.0,
+   "level_index": 0,
+   "level": "none",
+   "label": "אין סיכוי ממשי",
+   "color": "#9aa5b1",
+   "agreement": "הסכמה – אין שלג",
+   "models_supporting": "0/5",
+   "min_t2": 3.5,
+   "median_min_t2": 7.0,
+   "median_max_t2": 12.1,
+   "cloud_cover": 67.0,
+   "median_min_t850": 4.7,
+   "median_precip_mm": 0.6,
+   "snow_cm_estimate": 0,
+   "deterministic": {
+    "ECMWF IFS HRES (אירופי)": {
+     "score": 0.0,
+     "min_t2": 6.0,
+     "max_t2": 12.1,
+     "cloud": 66.45,
+     "min_tw": 4.8,
+     "min_t850": null,
+     "precip": 0.0,
+     "snow_cm": 0,
+     "cold850": false
+    },
+    "ECMWF AIFS (AI)": {
+     "score": 0.0,
+     "min_t2": 7.0,
+     "max_t2": 13.5,
+     "cloud": 17.64,
+     "min_tw": 4.18,
+     "min_t850": 6.0,
+     "precip": 2.49,
+     "snow_cm": 0,
+     "cold850": false
+    },
+    "NOAA GFS (אמריקאי)": {
+     "score": 0.0,
+     "min_t2": 7.2,
+     "max_t2": 11.9,
+     "cloud": 94.64,
+     "min_tw": 5.24,
+     "min_t850": 2.8,
+     "precip": 17.1,
+     "snow_cm": 0,
+     "cold850": false
+    },
+    "ECCC GEM (קנדי)": {
+     "score": 0.0,
+     "min_t2": 3.5,
+     "max_t2": 11.1,
+     "cloud": 66.88,
+     "min_tw": 3.13,
+     "min_t850": 4.0,
+     "precip": 0.6,
+     "snow_cm": 0,
+     "cold850": false
+    },
+    "JMA (יפני)": {
+     "score": 0.0,
+     "min_t2": 7.1,
+     "max_t2": 12.9,
+     "cloud": 77.82,
+     "min_tw": 2.8,
+     "min_t850": 5.3,
+     "precip": 0.0,
+     "snow_cm": 0,
+     "cold850": false
+    }
+   },
+   "ensembles": {
+    "ECMWF ENS · 51 חברים": {
+     "prob": 0.001,
      "event_frac": 0.0,
      "cold850_frac": 0.0,
      "members": 51,
@@ -1723,14 +1683,14 @@
      "snow_cm": 0
     },
     "ECCC GEPS": {
-     "prob": 0.0,
+     "prob": 0.001,
      "event_frac": 0.0,
      "cold850_frac": 0.0,
      "members": 21,
-     "snow_cm": 0.0
+     "snow_cm": 0.003
     }
    },
-   "probability_high_neighborhoods": 0.0
+   "probability_high_neighborhoods": 0.1
   }
  ]
 }
